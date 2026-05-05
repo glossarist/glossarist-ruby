@@ -369,6 +369,83 @@ Options:
 |List of extra attributes that are not in standard Glossarist Concept model
 |===
 
+=== export
+
+Export concepts in machine-readable formats. Supports JSON, TBX-XML (ISO 30042), JSON-LD, and Turtle.
+
+[,bash]
+----
+glossarist export PATH --format json --output DIR
+glossarist export PATH --format tbx --output DIR --shortname isotc211 --site-url https://isotc211.geolexica.org --uri-prefix urn:gcr:isotc211
+glossarist export package.gcr --format json --output DIR
+----
+
+The path can be either a concept dataset directory or a `.gcr` file. When exporting from a `.gcr`, the `shortname`, `site_url`, and `uri_prefix` are automatically resolved from the package metadata.
+
+Options:
+[cols="1,1"]
+|===
+|--format (required)
+|Output format: `json`, `tbx`, `jsonld`, or `turtle`
+
+|o, --output (required)
+|Output directory
+
+|--site-url
+|Base URL of the glossarist site (e.g. `https://isotc211.geolexica.org`)
+
+|--shortname
+|Dataset shortname for concept ID prefixing
+
+|--uri-prefix
+|URI/URN prefix for the dataset (e.g. `urn:gcr:isotc211`)
+|===
+
+Ruby API:
+[,ruby]
+----
+# Export to TBX with all options
+cmd = Glossarist::Cli::ExportCommand.new("path/to/dataset",
+  format: "tbx",
+  output: "/tmp/export",
+  shortname: "isotc211",
+  site_url: "https://isotc211.geolexica.org",
+  uri_prefix: "urn:gcr:isotc211",
+)
+cmd.run
+
+# Transform a single concept to TBX
+entry = Glossarist::Transforms::ConceptToTbxTransform.transform(concept,
+  shortname: "isotc211",
+  site_url: "https://isotc211.geolexica.org",
+  uri_prefix: "urn:gcr:isotc211",
+)
+xml = entry.to_xml
+----
+
+==== TBX-XML Output
+
+TBX export uses the tbx-ruby gem (ISO 30042:2019) to produce standards-compliant XML. All concepts are written to a single `{shortname}.tbx.xml` file with a full `<tbx>` document structure including `<tbxHeader>` and `<text><body>`.
+
+When `shortname` is provided, conceptEntry IDs are prefixed (e.g. `isotc211_699`) for global uniqueness. When `site_url` is provided, each language section includes an `<xref>` pointing to the concept page on the glossarist site. When `uri_prefix` is provided, an `<xref>` embeds the dataset URN.
+
+Ruby API for building a full TBX document:
+[,ruby]
+----
+# Build a Tbx::Document wrapping all concepts
+doc = Glossarist::Transforms::ConceptToTbxTransform.transform_document(concepts,
+  shortname: "isotc211",
+  site_url: "https://isotc211.geolexica.org",
+  uri_prefix: "urn:gcr:isotc211",
+  title: "ISO/TC 211 Glossary",
+)
+xml = doc.to_xml
+----
+
+==== JSON-LD and Turtle Output
+
+JSON-LD and Turtle formats require `lutaml-model` with format adapter support (available in `lutaml-model-next`). These adapters use SKOS and Dublin Core Terms vocabularies for standards-compliant Linked Data output.
+
 === package
 
 Create a `.gcr` ZIP archive from a concept dataset.

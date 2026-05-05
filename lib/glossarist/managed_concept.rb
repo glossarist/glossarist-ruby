@@ -35,6 +35,32 @@ module Glossarist
       map :uuid, to: :uuid, with: { from: :uuid_from_yaml, to: :uuid_to_yaml }
     end
 
+    if respond_to?(:jsonld)
+      jsonld do
+        context do
+          prefix Lutaml::Rdf::Namespaces::SkosNamespace
+          prefix Lutaml::Rdf::Namespaces::DctermsNamespace
+          vocab "http://glossarist.org/ns/"
+          term "status", id: "http://glossarist.org/ns/status"
+        end
+
+        type "skos:Concept"
+        id { |c| "https://glossarist.org/concept/#{c.identifier}" }
+
+        map "status", to: :status
+      end
+    end
+
+    if respond_to?(:turtle)
+      turtle do
+        namespace Lutaml::Rdf::Namespaces::SkosNamespace,
+                 Lutaml::Rdf::Namespaces::DctermsNamespace
+
+        subject { |c| "https://glossarist.org/concept/#{c.identifier}" }
+        type "skos:Concept"
+      end
+    end
+
     def localized_concepts
       data.localized_concepts
     end

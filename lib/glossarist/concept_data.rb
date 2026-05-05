@@ -55,6 +55,39 @@ module Glossarist
           to: :review_decision_event
     end
 
+    if respond_to?(:jsonld)
+      jsonld do
+        context do
+          prefix Lutaml::Rdf::Namespaces::SkosNamespace
+          prefix Lutaml::Rdf::Namespaces::DctermsNamespace
+          vocab "http://glossarist.org/ns/"
+
+          term "id", id: "http://glossarist.org/ns/id"
+          term "language_code", id: "http://glossarist.org/ns/languageCode"
+          term "entry_status", id: "http://glossarist.org/ns/entryStatus"
+          term "domain", id: "http://glossarist.org/ns/domain"
+        end
+
+        map "id", to: :id
+        map "domain", to: :domain
+        map "language_code", to: :language_code
+        map "entry_status", to: :entry_status
+      end
+    end
+
+    if respond_to?(:turtle)
+      turtle do
+        namespace Lutaml::Rdf::Namespaces::SkosNamespace,
+                 Lutaml::Rdf::Namespaces::DctermsNamespace
+
+        subject { |cd| "https://glossarist.org/concept/#{cd.id}" }
+
+        predicate :notation,
+                  namespace: Lutaml::Rdf::Namespaces::SkosNamespace,
+                  to: :id
+      end
+    end
+
     def terms_from_yaml(model, value)
       model.terms = value.map { |v| Designation::Base.of_yaml(v) }
     end

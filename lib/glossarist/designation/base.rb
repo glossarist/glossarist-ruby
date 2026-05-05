@@ -14,6 +14,31 @@ module Glossarist
         map :designation, to: :designation
       end
 
+      if respond_to?(:jsonld)
+        jsonld do
+          context do
+            prefix Lutaml::Rdf::Namespaces::SkosNamespace
+            vocab "http://glossarist.org/ns/"
+          end
+
+          map "type", to: :type
+          map "normative_status", to: :normative_status
+          map "geographical_area", to: :geographical_area
+          map "designation", to: :designation
+        end
+      end
+
+      if respond_to?(:turtle)
+        turtle do
+          namespace Lutaml::Rdf::Namespaces::SkosNamespace
+
+          predicate :prefLabel,
+                    namespace: Lutaml::Rdf::Namespaces::SkosNamespace,
+                    to: :designation,
+                    lang_tagged: true
+        end
+      end
+
       def self.of_yaml(hash, options = {})
         type = hash["type"]
 

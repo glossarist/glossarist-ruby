@@ -69,12 +69,6 @@ Three classes handle glossary concept registry (GCR) ZIP packages:
 
 The `exe/glossarist` executable uses Thor. Currently provides `generate_latex` which converts concepts to LaTeX glossary entries via `ConceptSet`.
 
-### Dependencies
-
-- `lutaml-model` (~> 0.8) — serialization framework (YAML/XML)
-- `relaton` (>= 2.0.0, < 3) — bibliography database integration
-- `thor` — CLI commands
-
 ## Gemfile Notes
 
 The Gemfile overrides relaton gems from git branches for lutaml-model 0.8 compatibility:
@@ -83,3 +77,16 @@ The Gemfile overrides relaton gems from git branches for lutaml-model 0.8 compat
 - Released 2.0.0 gems have untyped lutaml-model attributes that fail with 0.8+
 - relaton-bib 2.1.0 is released but sub-gems pin `~> 2.0.0`, blocking 2.1.0 adoption until upstream updates constraints
 - Remove git overrides once relaton gems release versions with lutaml-model 0.8 support
+
+### Export Transforms
+
+- **`ConceptToTbxTransform`** (`transforms/concept_to_tbx_transform.rb`) — Transform that converts ManagedConcept to TBX-XML using the tbx-ruby gem (ISO 30042:2019, namespace `urn:iso:std:iso:30042:ed-2`). Produces `Tbx::ConceptEntry` per concept or `Tbx::Document` for full document export. Supports shortname, site_url, uri_prefix options.
+- **JSON-LD/Turtle** — Model-level mappings via `jsonld do` and `turtle do` blocks on `ManagedConcept`, `ConceptData`, and `Designation::Base`. Requires lutaml-model-next format adapters.
+- TBX export writes a single document file; JSON/JSON-LD/Turtle write per-concept files.
+
+### Dependencies
+
+- `lutaml-model` (~> 0.8) — serialization framework (YAML/XML/JSON-LD/Turtle)
+- `tbx` (~> 0.1) — ISO 30042:2019 TBX model classes (local path at `../../glossarist/tbx-ruby/`)
+- `relaton` (>= 2.0.0, < 3) — bibliography database integration
+- `thor` — CLI commands
