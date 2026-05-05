@@ -5,8 +5,9 @@ source "https://rubygems.org"
 gemspec
 
 gem "canon"
-gem "lutaml-model", "~> 0.8.0"
+gem "lutaml-model", "~> 0.8", path: "../../lutaml/lutaml-model-next"
 gem "rake", "~> 13.0"
+gem "tbx", "~> 0.1", path: "../../glossarist/tbx-ruby"
 gem "rspec", "~> 3.0"
 gem "rubocop"
 gem "rubocop-performance"

@@ -3,7 +3,7 @@
 require "thor"
 
 module Glossarist
-  class CLI < Thor
+  class Cli < Thor
     desc "generate_latex", "Convert Concepts to Latex format"
 
     option :concepts_path, aliases: :p, required: true,
@@ -39,7 +39,7 @@ module Glossarist
                      desc: "Show what would change without writing"
     def upgrade(source_dir)
       require_relative "cli/upgrade_command"
-      Glossarist::CLI::UpgradeCommand.new(source_dir, options).run
+      Glossarist::Cli::UpgradeCommand.new(source_dir, options).run
     end
 
     desc "package DIR", "Create a .gcr ZIP archive from a schema v1 dataset"
@@ -59,7 +59,7 @@ module Glossarist
     option :tags, type: :array, desc: "Tags for the dataset"
     def package(dir)
       require_relative "cli/package_command"
-      Glossarist::CLI::PackageCommand.new(dir, options).run
+      Glossarist::Cli::PackageCommand.new(dir, options).run
     end
 
     desc "validate PATH",
@@ -73,7 +73,54 @@ module Glossarist
                             desc: "Path to directory of .gcr files for cross-dataset reference validation"
     def validate(path)
       require_relative "cli/validate_command"
-      Glossarist::CLI::ValidateCommand.new(path, options).run
+      Glossarist::Cli::ValidateCommand.new(path, options).run
+    end
+
+    desc "inspect PATH.gcr", "Show GCR package metadata and statistics"
+    option :format, type: :string, default: "text",
+                    enum: %w[text json yaml],
+                    desc: "Output format"
+    def inspect(path)
+      require_relative "cli/inspect_command"
+      Glossarist::Cli::InspectCommand.new(path, options).run
+    end
+
+    desc "concept PATH.gcr", "Show a specific concept from a GCR package"
+    option :id, type: :string, required: true,
+                desc: "Concept identifier (termid)"
+    option :format, type: :string, default: "yaml",
+                    enum: %w[yaml json canonical],
+                    desc: "Output format (canonical flattens multi-doc to single-doc)"
+    def concept(path)
+      require_relative "cli/concept_command"
+      Glossarist::Cli::ConceptCommand.new(path, options).run
+    end
+
+    desc "list PATH.gcr", "List concept identifiers in a GCR package"
+    option :prefix, type: :string,
+                    desc: "Filter to concept IDs starting with PREFIX"
+    def list(path)
+      require_relative "cli/list_command"
+      Glossarist::Cli::ListCommand.new(path, options).run
+    end
+
+    desc "export PATH", "Export concepts in machine-readable formats"
+    option :format, type: :string, required: true,
+                    enum: %w[json tbx jsonld turtle],
+                    desc: "Output format"
+    option :output, aliases: :o, type: :string, required: true,
+                    desc: "Output directory"
+    option :site_url, type: :string,
+                      desc: "Base URL of the glossarist site (e.g. https://isotc211.geolexica.org)"
+    option :shortname, type: :string,
+                       desc: "Dataset shortname for concept ID prefixing"
+    option :uri_prefix, type: :string,
+                        desc: "URI/URN prefix for the dataset (e.g. urn:gcr:isotc211)"
+    option :title, type: :string,
+                   desc: "Dataset title for TBX document header"
+    def export(path)
+      require_relative "cli/export_command"
+      Glossarist::Cli::ExportCommand.new(path, options).run
     end
 
     def method_missing(*args)

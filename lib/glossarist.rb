@@ -12,7 +12,7 @@ require_relative "glossarist/glossary_definition"
 module Glossarist
   autoload :Asset,                    "glossarist/asset"
   autoload :Citation,                 "glossarist/citation"
-  autoload :CLI,                      "glossarist/cli"
+  autoload :Cli,                      "glossarist/cli"
   autoload :CollectionConfig,         "glossarist/collection_config"
   autoload :Collection,               "glossarist/collection"
   autoload :Concept,                  "glossarist/concept"

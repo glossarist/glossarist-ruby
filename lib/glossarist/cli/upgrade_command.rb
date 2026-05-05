@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Glossarist
-  class CLI
+  class Cli
     class UpgradeCommand
       def initialize(source_dir, options)
         @source_dir = source_dir

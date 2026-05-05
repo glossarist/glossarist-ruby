@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Glossarist
-  class CLI
+  class Cli
     class ValidateCommand
       def initialize(path, options)
         @path = path
