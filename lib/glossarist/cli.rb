@@ -10,6 +10,7 @@ module Glossarist
     autoload :ImportCommand,   "#{__dir__}/cli/import_command"
     autoload :ExportCommand,   "#{__dir__}/cli/export_command"
     autoload :CompareCommand,  "#{__dir__}/cli/compare_command"
+    autoload :ProposalCommand, "#{__dir__}/cli/proposal_command"
     desc "generate_latex", "Convert Concepts to Latex format"
 
     option :concepts_path, aliases: :p, required: true,
@@ -140,6 +141,26 @@ module Glossarist
                       desc: "Skip per-concept diff computation"
     def compare(new_path, old_path)
       CLI::CompareCommand.new(new_path, old_path, options).run
+    end
+
+    desc "proposal ACTION [ARGS]",
+         "Open or track editorial proposals as PRs (FERIN register procedure)"
+    option :repo, type: :string,
+                  desc: "Path to the dataset repository (local git checkout)"
+    option :branch, type: :string,
+                    desc: "Proposal branch name (default: proposal/<id>)"
+    option :push, type: :boolean, default: false,
+                  desc: "Push the proposal branch to origin"
+    option :pr, type: :boolean, default: false,
+                desc: "Open a GitHub pull request for the proposal branch (needs GITHUB_TOKEN)"
+    option :github, type: :string,
+                    desc: "GitHub repository as owner/name (default: derived from origin remote)"
+    option :server, type: :string,
+                    desc: "Glossarist server URL for status (default: $GLOSSARIST_SERVER_URL)"
+    option :register, type: :string,
+                      desc: "Filter status listing by register"
+    def proposal(action, *args)
+      CLI::ProposalCommand.new(action, args, options).run
     end
 
     desc "version", "Show Glossarist version"
