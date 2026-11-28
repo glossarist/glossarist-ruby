@@ -40,8 +40,9 @@ module Glossarist
       end
 
       # Derives "owner/name" from a git remote URL (SSH or HTTPS form).
+      # Bounded character classes only — the URL is uncontrolled input.
       def self.repo_from_remote(url)
-        match = %r{(?:git@github\.com:|https://github\.com/)([^/]+)/(.*?)(?:\.git)?/?$}.match(url)
+        match = %r{\A(?:git@github\.com:|https://github\.com/)([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?/?\z}.match(url)
         raise Errors::CliError, "cannot derive a GitHub repository from remote: #{url}" unless match
 
         "#{match[1]}/#{match[2]}"

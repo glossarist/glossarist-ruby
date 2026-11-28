@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "spec_helper"
+require "timeout"
 
 RSpec.describe Glossarist::Proposals::GithubBridge do
   describe ".pr_request" do
@@ -33,6 +34,14 @@ RSpec.describe Glossarist::Proposals::GithubBridge do
     it "raises honestly on a non-GitHub remote" do
       expect { described_class.repo_from_remote("https://gitlab.com/other/repo.git") }
         .to raise_error(Glossarist::Errors::CliError, /cannot derive a GitHub repository/)
+    end
+
+    it "rejects a remote with a long hostile tail in linear time (ReDoS guard)" do
+      expect do
+        Timeout.timeout(2) do
+          described_class.repo_from_remote("https://github.com/a/#{'b' * 50_000}!.git")
+        end
+      end.to raise_error(Glossarist::Errors::CliError)
     end
   end
 
