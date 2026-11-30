@@ -1,0 +1,48 @@
+# Derived from unitsdb 2.2.0 (github.com/unitsml/unitsdb, CalConnect MIT /
+# CC-BY 4.0): the length and electric_current entries, trimmed for fixture use.
+schema_version: "2.2.0"
+quantities:
+- dimension_reference:
+    type: nist
+    id: NISTd1
+  identifiers:
+  - type: nist
+    id: NISTq1
+  - type: unitsml
+    id: q:length
+  quantity_type: base
+  names:
+  - value: length
+    lang: en
+  - value: longueur
+    lang: fr
+  short: length
+  references:
+  - type: normative
+    authority: si-digital-framework
+    uri: http://si-digital-framework.org/quantities/LENG
+  - type: informative
+    authority: qudt
+    uri: http://qudt.org/vocab/quantitykind/Length
+- dimension_reference:
+    type: nist
+    id: NISTd4
+  identifiers:
+  - type: nist
+    id: NISTq4
+  - type: unitsml
+    id: q:electric_current
+  quantity_type: base
+  names:
+  - value: electric current
+    lang: en
+  - value: courant électrique
+    lang: fr
+  short: electric_current
+  references:
+  - type: normative
+    authority: si-digital-framework
+    uri: http://si-digital-framework.org/quantities/ELCU
+  - type: informative
+    authority: qudt
+    uri: http://qudt.org/vocab/quantitykind/ElectricCurrent

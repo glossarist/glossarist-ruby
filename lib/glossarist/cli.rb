@@ -10,6 +10,7 @@ module Glossarist
     autoload :ImportCommand,   "#{__dir__}/cli/import_command"
     autoload :ExportCommand,   "#{__dir__}/cli/export_command"
     autoload :CompareCommand,  "#{__dir__}/cli/compare_command"
+    autoload :UnitsImportCommand, "#{__dir__}/cli/units_import_command"
     desc "generate_latex", "Convert Concepts to Latex format"
 
     option :concepts_path, aliases: :p, required: true,
@@ -101,6 +102,24 @@ module Glossarist
                           desc: "How to handle duplicate concepts (designation + domain)"
     def import(*files)
       CLI::ImportCommand.new(files, options).run
+    end
+
+    desc "import-unitsdb SOURCE", "Import units, quantities and prefixes from a unitsdb data directory"
+    long_desc <<-DESC
+      Ingest unitsdb data (https://github.com/unitsml/unitsdb) as first-class
+      dataset concepts. SOURCE is a unitsdb data directory (holding units.yaml,
+      quantities.yaml, prefixes.yaml, dimensions.yaml, unit_systems.yaml) or a
+      ZIP archive of one; when omitted, the data bundled in the unitsdb gem is
+      used.
+    DESC
+    option :output, aliases: :o, required: true,
+                    desc: "Output directory or .gcr file path"
+    option :shortname, type: :string,
+                       desc: "Dataset shortname (required for GCR output)"
+    option :version, type: :string,
+                     desc: "Dataset version (required for GCR output)"
+    def import_unitsdb(source = nil)
+      CLI::UnitsImportCommand.new(source, options).run
     end
 
     desc "export PATH", "Export concepts in machine-readable formats"
