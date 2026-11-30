@@ -5,6 +5,11 @@ module Glossarist
     class LocalizedConcept < Glossarist::LocalizedConcept
       attribute :data, V3::ConceptData, default: -> { V3::ConceptData.new }
 
+      # lutaml-model#1272 hardening — the `attribute :data` re-declaration
+      # above regenerates the accessor, shadowing the parent's; re-apply.
+      # See DefaultMaterialization.
+      prepend DefaultMaterialization
+
       def date_accepted_from_yaml(model, value)
         return if model.date_accepted
 

@@ -18,6 +18,11 @@ module Glossarist
                          with: { from: :uuid_from_yaml, to: :uuid_to_yaml }
         map :sources, to: :sources
       end
+
+      # lutaml-model#1272 hardening — the `attribute :data` re-declaration
+      # above regenerates the accessor, shadowing the parent's; re-apply.
+      # See DefaultMaterialization.
+      prepend DefaultMaterialization
     end
   end
 end
