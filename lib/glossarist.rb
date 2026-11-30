@@ -53,6 +53,7 @@ module Glossarist
   autoload :ConceptDocument,          "glossarist/concept_document"
   autoload :ConceptEnricher, "glossarist/concept_enricher"
   autoload :Config,                   "glossarist/config"
+  autoload :DefaultMaterialization,   "glossarist/default_materialization"
   autoload :LocalizedString,          "glossarist/localized_string"
   autoload :NonConceptEntity,         "glossarist/non_concept_entity"
   autoload :SharedNonConceptEntity,   "glossarist/shared_non_concept_entity"
