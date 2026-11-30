@@ -48,6 +48,9 @@ RSpec.describe Glossarist::CLI::UnitsImportCommand do
 
       store = Glossarist::GlossaryStore.new.load(gcr_path)
       expect(store.each_concept.to_a.length).to eq(4)
+      # lutaml-store's zip reads leave unclosed input streams holding the
+      # archive open; reclaim them so tmpdir cleanup works on Windows.
+      GC.start
     end
 
     it "fails with a CliError when output is missing" do
