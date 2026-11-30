@@ -9,6 +9,9 @@ module Glossarist
       attribute :term, :string
       attribute :groups, :string, collection: true
       attribute :references, :hash, collection: true
+      # Plain-Hash default; not exposed to lutaml-model#1272 silent
+      # serialization loss because every assignment goes through the
+      # `lang_blocks_from` handler's writer (see DefaultMaterialization).
       attribute :language_blocks, :hash, default: -> { {} }
 
       key_value do

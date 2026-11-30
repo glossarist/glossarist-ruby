@@ -17,6 +17,16 @@
 # the mutated content to survive serialization. The round-trip specs at the
 # bottom pin the load path: parsed concepts must keep serializing exactly as
 # before (lutaml-model#1272 verified the load path was already safe).
+#
+# The `data` hardening shipped in glossarist/glossarist-ruby#289. The
+# hash-default residual below (RegisterData#subregisters,
+# GcrMetadata#translations) is the same trap with plain-Hash defaults:
+# reading hands out the materialized default Hash for in-place mutation
+# (`rd.subregisters["01"] = ...`), which never clears the default flag and
+# serializes as nothing. The V1 legacy adapters
+# (V1::Concept#language_blocks, V1::CrossReferences#ref_prefix_map /
+# #urn_standard_map) populate their hash defaults only through their
+# `from_yaml` handler writers and are intentionally left unhardened.
 
 RSpec.describe "default-object mutation hardening" do
   def yaml_of(model)
@@ -182,6 +192,35 @@ RSpec.describe "default-object mutation hardening" do
 
       expect(yaml_of(mc).dig("data", "localized_concepts"))
         .to include("fra" => "0f0e0d0c-0b0a-0908-0700-665544332211")
+    end
+  end
+
+  describe Glossarist::RegisterData do
+    it "serializes entries mutated through the default subregisters hash" do
+      rd = described_class.new
+      rd.subregisters["eng"] = { "name" => "General domain" }
+
+      expect(yaml_of(rd).dig("subregisters", "eng"))
+        .to include("name" => "General domain")
+    end
+
+    it "serializes entries added to the default subregisters hash later" do
+      rd = described_class.new
+      subregisters = rd.subregisters
+      subregisters["eng"] = nil
+
+      expect(yaml_of(rd)).to have_key("subregisters")
+      expect(yaml_of(rd)["subregisters"]).to include("eng" => nil)
+    end
+  end
+
+  describe Glossarist::GcrMetadata do
+    it "serializes entries mutated through the default translations hash" do
+      gm = described_class.new
+      gm.translations["fra"] = { "language_code" => "fra" }
+
+      expect(yaml_of(gm).dig("translations", "fra"))
+        .to include("language_code" => "fra")
     end
   end
 
@@ -356,6 +395,101 @@ RSpec.describe "default-object mutation hardening" do
       expect(mc.to_yaml).to eq(expected)
       expect(Glossarist::ManagedConcept.from_yaml(mc.to_yaml).to_yaml)
         .to eq(expected)
+    end
+
+    it "round-trips parsed RegisterData byte-for-byte, with and without the hash keys" do
+      with_keys = <<~YAML
+        ---
+        shortname: tc204
+        version: "3"
+        subregisters:
+          "01":
+            name: General domain
+          eng:
+        translations:
+          fra:
+            language_code: fra
+      YAML
+      without_keys = <<~YAML
+        ---
+        shortname: iec
+        id: iev
+        year: 2025
+      YAML
+
+      rd_with = Glossarist::RegisterData.from_yaml(with_keys)
+      # shortname serializes under `id` (%i[id shortname] map).
+      expect(rd_with.to_yaml).to eq(<<~YAML)
+        ---
+        id: tc204
+        version: '3'
+        subregisters:
+          01:
+            name: General domain
+          eng:
+        translations:
+          fra:
+            language_code: fra
+      YAML
+
+      rd_without = Glossarist::RegisterData.from_yaml(without_keys)
+      expect(rd_without.to_yaml).to eq(<<~YAML)
+        ---
+        id: iev
+        year: 2025
+      YAML
+
+      # Re-parsing the output is a fixed point from the second pass on
+      # (the first re-parse normalizes the unquoted `01:` YAML key to the
+      # Integer 1 — a pre-existing emitter quoting quirk, not #1272).
+      second_pass = Glossarist::RegisterData.from_yaml(rd_with.to_yaml).to_yaml
+      expect(second_pass)
+        .to eq(Glossarist::RegisterData.from_yaml(second_pass).to_yaml)
+    end
+
+    it "round-trips parsed GcrMetadata byte-for-byte, with and without the translations key" do
+      with_keys = <<~YAML
+        ---
+        shortname: tc204
+        version: "1.0"
+        title: ISO/TC 204
+        schema_version: "3"
+        translations:
+          fra:
+            language_code: fra
+      YAML
+      without_keys = <<~YAML
+        ---
+        shortname: iec
+        title: IEV
+      YAML
+
+      gm_with = Glossarist::GcrMetadata.from_yaml(with_keys)
+      expect(gm_with.to_yaml).to eq(<<~YAML)
+        ---
+        shortname: tc204
+        version: '1.0'
+        title: ISO/TC 204
+        schema_version: '3'
+        translations:
+          fra:
+            language_code: fra
+      YAML
+
+      gm_with_again = Glossarist::GcrMetadata.from_yaml(with_keys)
+      expect(gm_with_again.to_yaml).to eq(gm_with.to_yaml)
+
+      gm_plain = Glossarist::GcrMetadata.from_yaml(without_keys)
+      expect(gm_plain.to_yaml).to eq(<<~YAML)
+        ---
+        shortname: iec
+        title: IEV
+        schema_version: '3'
+      YAML
+      expect(Glossarist::GcrMetadata.from_yaml(gm_with.to_yaml).to_yaml)
+        .to eq(gm_with.to_yaml)
+      expect(Glossarist::GcrMetadata.from_yaml(gm_plain.to_yaml).to_yaml)
+        .to eq(gm_plain.to_yaml)
     end
   end
 end
