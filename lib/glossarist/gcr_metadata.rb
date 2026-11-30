@@ -46,6 +46,11 @@ module Glossarist
       map :translations, to: :translations
     end
 
+    # lutaml-model#1272 hardening for the plain-Hash default — see
+    # DefaultMaterialization. Prepended (not included) so it wraps the
+    # accessor `attribute :translations` generated.
+    prepend DefaultMaterialization::TranslationsDefault
+
     def self.from_concepts(concepts, register_data: nil, options: {})
       stats = GcrStatistics.from_concepts(concepts)
       rd = register_data

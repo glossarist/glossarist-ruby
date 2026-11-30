@@ -61,6 +61,11 @@ module Glossarist
       map "source_repo", to: :source_repo
     end
 
+    # lutaml-model#1272 hardening for the plain-Hash default — see
+    # DefaultMaterialization. Prepended (not included) so it wraps the
+    # accessor `attribute :subregisters` generated.
+    prepend DefaultMaterialization::SubregistersDefault
+
     def self.from_file(path)
       return nil unless File.exist?(path)
 
