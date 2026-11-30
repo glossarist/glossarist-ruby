@@ -398,12 +398,18 @@ RSpec.describe "default-object mutation hardening" do
     end
 
     it "round-trips parsed RegisterData byte-for-byte, with and without the hash keys" do
+      # Subregister keys in the golden are deliberately non-numeric: the
+      # YAML emitter's quoting of numeric-looking String keys varies
+      # across lutaml-model releases (0.8.173 emitted unquoted `01:`,
+      # 0.8.195 quotes `'01':`), and this golden pins the load path, not
+      # the emitter. Numeric-key handling is pinned by the fixed-point
+      # assertion below instead.
       with_keys = <<~YAML
         ---
         shortname: tc204
         version: "3"
         subregisters:
-          "01":
+          bas:
             name: General domain
           eng:
         translations:
@@ -424,7 +430,7 @@ RSpec.describe "default-object mutation hardening" do
         id: tc204
         version: '3'
         subregisters:
-          01:
+          bas:
             name: General domain
           eng:
         translations:
@@ -439,10 +445,25 @@ RSpec.describe "default-object mutation hardening" do
         year: 2025
       YAML
 
-      # Re-parsing the output is a fixed point from the second pass on
-      # (the first re-parse normalizes the unquoted `01:` YAML key to the
-      # Integer 1 — a pre-existing emitter quoting quirk, not #1272).
-      second_pass = Glossarist::RegisterData.from_yaml(rd_with.to_yaml).to_yaml
+      # Re-parsing the output must be a fixed point.
+      expect(
+        Glossarist::RegisterData.from_yaml(rd_with.to_yaml).to_yaml,
+      ).to eq(rd_with.to_yaml)
+      expect(
+        Glossarist::RegisterData.from_yaml(rd_without.to_yaml).to_yaml,
+      ).to eq(rd_without.to_yaml)
+
+      # Numeric-looking String keys serialize variably quoted across
+      # lutaml-model releases, but must reach a fixed point by the second
+      # pass on all of them.
+      numeric = Glossarist::RegisterData.from_yaml(<<~YAML)
+        ---
+        shortname: tc38
+        subregisters:
+          "01":
+            name: General domain
+      YAML
+      second_pass = Glossarist::RegisterData.from_yaml(numeric.to_yaml).to_yaml
       expect(second_pass)
         .to eq(Glossarist::RegisterData.from_yaml(second_pass).to_yaml)
     end
