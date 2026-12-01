@@ -15,7 +15,7 @@ module Glossarist
     attribute :repository, :string
     attribute :license, :string
     attribute :tags, :string, collection: true
-    attribute :translations, :hash, default: -> {}
+    attribute :translations, :hash, default: -> { {} }
 
     # Identity and lifecycle fields. These MUST round-trip through GCR
     # packaging so consumers (concept-browser's lineage-series renderer,
@@ -61,10 +61,11 @@ module Glossarist
       map "source_repo", to: :source_repo
     end
 
-    # lutaml-model#1272 hardening for the plain-Hash default — see
-    # DefaultMaterialization. Prepended (not included) so it wraps the
-    # accessor `attribute :subregisters` generated.
+    # lutaml-model#1272 hardening for the plain-Hash defaults — see
+    # DefaultMaterialization. Prepended (not included) so they wrap the
+    # generated accessors for `attribute :subregisters`/`:translations`.
     prepend DefaultMaterialization::SubregistersDefault
+    prepend DefaultMaterialization::TranslationsDefault
 
     def self.from_file(path)
       return nil unless File.exist?(path)
