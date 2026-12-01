@@ -3,6 +3,9 @@
 module Glossarist
   module V1
     class CrossReferences < Lutaml::Model::Serializable
+      # Plain-Hash defaults; not exposed to lutaml-model#1272 silent
+      # serialization loss because every assignment goes through the
+      # `xref_from_yaml` handler's writers (see DefaultMaterialization).
       attribute :ref_prefix_map, :hash, default: -> { {} }
       attribute :urn_standard_map, :hash, default: -> { {} }
 

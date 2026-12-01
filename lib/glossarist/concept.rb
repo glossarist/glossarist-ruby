@@ -30,6 +30,10 @@ module Glossarist
       map :identifier, to: :id, with: { to: :id_to_yaml, from: :id_from_yaml }
     end
 
+    # lutaml-model#1272 hardening — see DefaultMaterialization. Prepended
+    # (not included) so it wraps the accessor `attribute :data` generated.
+    prepend DefaultMaterialization
+
     def self.of_yaml(hash, options = {})
       if hash.is_a?(Hash)
         extensions = hash.select do |key, _value|

@@ -48,6 +48,11 @@ module Glossarist
         # relations: intentionally NOT mapped — per-file storage only.
       end
 
+      # lutaml-model#1272 hardening — the `attribute :data` re-declaration
+      # above regenerates the accessor, shadowing the parent's; re-apply.
+      # See DefaultMaterialization.
+      prepend DefaultMaterialization
+
       def date_accepted_from_yaml(model, value)
         model.date_accepted = V3::ConceptDate.of_yaml(
           { "date" => value, "type" => "accepted" },

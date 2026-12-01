@@ -47,6 +47,10 @@ module Glossarist
       map :schema_version, to: :schema_version
     end
 
+    # lutaml-model#1272 hardening — see DefaultMaterialization. Prepended
+    # (not included) so it wraps the accessor `attribute :data` generated.
+    prepend DefaultMaterialization
+
     def localizations
       data.localizations
     end
