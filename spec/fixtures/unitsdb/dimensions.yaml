@@ -1,0 +1,20 @@
+# Derived from unitsdb 2.2.0 (github.com/unitsml/unitsdb, CalConnect MIT /
+# CC-BY 4.0): the length dimension, trimmed for fixture use.
+schema_version: "2.2.0"
+dimensions:
+- identifiers:
+  - type: nist
+    id: NISTd1
+  - type: unitsml
+    id: d:length
+  length:
+    power: 1
+    symbol: L
+  names:
+  - value: length
+    lang: en
+  short: length
+  references:
+  - type: informative
+    authority: qudt
+    uri: http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T0D0

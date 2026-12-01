@@ -44,5 +44,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "table_tennis", "~> 0.0"
   spec.add_dependency "tbx", "~> 0.1"
   spec.add_dependency "thor"
+  # Units/quantities ingest (Glossarist::Units::Ingestor) wraps the
+  # unitsdb gem (unitsml/unitsdb-ruby) for parsing unitsdb data dirs.
+  spec.add_dependency "unitsdb", "~> 2.2"
   spec.add_dependency "yeptris", "~> 0.6.59"
 end

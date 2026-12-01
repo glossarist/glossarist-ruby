@@ -90,6 +90,7 @@ module Glossarist
   autoload :Transforms,               "glossarist/transforms"
   autoload :SchemaMigration,          "glossarist/schema_migration"
   autoload :UrnResolver,              "glossarist/urn_resolver"
+  autoload :Units,                    "glossarist/units"
   autoload :Utilities,                "glossarist/utilities"
   autoload :Validation,               "glossarist/validation"
   autoload :RegisterData,             "glossarist/register_data"

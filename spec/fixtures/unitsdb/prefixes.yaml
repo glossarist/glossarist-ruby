@@ -1,0 +1,26 @@
+# Derived from unitsdb 2.2.0 (github.com/unitsml/unitsdb, CalConnect MIT /
+# CC-BY 4.0): the kilo entry, trimmed for fixture use.
+schema_version: "2.2.0"
+prefixes:
+- base: 10
+  identifiers:
+  - type: nist
+    id: NISTp10_3
+  - type: unitsml
+    id: p:kilo
+  names:
+  - value: kilo
+    lang: en
+  power: 3
+  short: kilo
+  symbols:
+  - unicode: k
+    ascii: k
+    id: kilo
+  references:
+  - type: normative
+    authority: si-digital-framework
+    uri: http://si-digital-framework.org/SI/prefixes/kilo
+  - type: informative
+    authority: ucum
+    uri: ucum:prefix:code:k

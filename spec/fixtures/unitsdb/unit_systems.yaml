@@ -1,0 +1,14 @@
+# Derived from unitsdb 2.2.0 (github.com/unitsml/unitsdb, CalConnect MIT /
+# CC-BY 4.0): the si-base unit system, trimmed for fixture use.
+schema_version: "2.2.0"
+unit_systems:
+- acceptable: true
+  identifiers:
+  - type: nist
+    id: SI_base
+  - type: unitsml
+    id: us:si-base
+  names:
+  - value: SI base units
+    lang: en
+  short: si-base

@@ -1,0 +1,39 @@
+# Derived from unitsdb 2.2.0 (github.com/unitsml/unitsdb, CalConnect MIT /
+# CC-BY 4.0): the ampere entry, trimmed for fixture use.
+schema_version: "2.2.0"
+units:
+- identifiers:
+  - type: nist
+    id: NISTu4
+  - type: unitsml
+    id: u:ampere
+  short: ampere
+  root: true
+  dimension_reference:
+    type: nist
+    id: NISTd4
+  unit_system_reference:
+  - type: unitsml
+    id: si-base
+  names:
+  - value: ampere
+    lang: en
+  - value: ampère
+    lang: fr
+  symbols:
+  - unicode: A
+    ascii: A
+    id: A
+  quantity_references:
+  - type: nist
+    id: NISTq4
+  references:
+  - type: normative
+    authority: si-digital-framework
+    uri: http://si-digital-framework.org/SI/units/ampere
+  - type: informative
+    authority: ucum
+    uri: ucum:unit:si:code:A
+  - type: informative
+    authority: qudt
+    uri: http://qudt.org/vocab/unit/A
