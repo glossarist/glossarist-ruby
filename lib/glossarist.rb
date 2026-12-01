@@ -83,6 +83,7 @@ module Glossarist
   autoload :Mentions, "glossarist/mentions"
   autoload :NonVerbRep,               "glossarist/non_verb_rep"
   autoload :Pronunciation,            "glossarist/pronunciation"
+  autoload :Proposals,                "glossarist/proposals"
   autoload :RelatedConcept,           "glossarist/related_concept"
   autoload :Rdf,                      "glossarist/rdf"
   autoload :Sts,                      "glossarist/sts"

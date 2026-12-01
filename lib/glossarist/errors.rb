@@ -11,5 +11,6 @@ module Glossarist
     autoload :CacheVersionMismatchError,
              "glossarist/errors/cache_version_mismatch_error"
     autoload :CliError, "glossarist/errors/cli_error"
+    autoload :InvalidProposalError, "glossarist/errors/invalid_proposal_error"
   end
 end
