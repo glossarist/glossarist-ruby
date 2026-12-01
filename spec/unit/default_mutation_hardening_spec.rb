@@ -514,3 +514,15 @@ RSpec.describe "default-object mutation hardening" do
     end
   end
 end
+
+describe "RegisterData#translations default lambda typo fix (nil → {})" do
+  it "hands out a Hash, not nil" do
+    expect(Glossarist::RegisterData.new.translations).to eq({})
+  end
+
+  it "serializes in-place mutation of the default translations hash" do
+    rd = Glossarist::RegisterData.new
+    rd.translations["fra"] = { "label" => "Données d'enregistrement" }
+    expect(rd.to_yaml).to include("Données d'enregistrement")
+  end
+end
