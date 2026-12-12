@@ -22,7 +22,7 @@ jobs:
           fi
       - name: Report core dependency freshness
         env:
-          CORE_GEMS: relaton lutaml-model lutaml-store sts
+          CORE_GEMS: relaton lutaml lutaml-store sts
         run: |
           rm -f Gemfile.lock
           bundle lock
