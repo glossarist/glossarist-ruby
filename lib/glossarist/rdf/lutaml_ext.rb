@@ -2,9 +2,9 @@
 
 require "lutaml/turtle"
 
-# Bridge between lutaml-model's Transform hook and Serializable instances.
+# Bridge between lutaml's Transform hook and Serializable instances.
 #
-# lutaml-model defines `additional_resource_triples(instance, subject_uri,
+# lutaml defines `additional_resource_triples(instance, subject_uri,
 # mapping)` on Lutaml::Turtle::Transform and calls it from `build_graph`.
 # The Transform is a separate object from the model instance, so the model
 # cannot directly emit extra RDF statements.

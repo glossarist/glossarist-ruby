@@ -4,7 +4,7 @@ module Glossarist
   module Proposals
     # An editorial proposal: metadata (id, title, requester, register) plus
     # the concept changes to apply to the dataset repository. Serializes
-    # from YAML or JSON through lutaml-model.
+    # from YAML or JSON through lutaml.
     class Payload < Lutaml::Model::Serializable
       attribute :id, :string
       attribute :title, :string

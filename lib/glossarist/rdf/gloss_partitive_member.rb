@@ -6,7 +6,7 @@ module Glossarist
   module Rdf
     # RDF view for V3::PartitiveMember. Inherits attributes and
     # deterministic_id from GlossNaryMember. The `rdf do` block
-    # re-declares the predicates because lutaml-model's `rdf` DSL
+    # re-declares the predicates because lutaml's `rdf` DSL
     # replaces the parent mapping (not extends).
     #
     # Carries `gloss:isDelimiting` — the binary role flag per

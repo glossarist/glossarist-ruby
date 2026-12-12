@@ -32,7 +32,7 @@ All model classes use `Lutaml::Model::Serializable` for serialization.
 
 ### ConceptReference & RelatedConcept
 
-- **`ConceptReference`** (`concept_reference.rb`) — a typed reference to another concept. Local refs use `concept_id` alone; external refs use `source` (URN prefix) + `concept_id` or a direct `urn` field. Has `local?`/`external?` predicates. No `to_gcr_hash` or `from_urn` — model-driven architecture uses lutaml-model for serialization; URN construction/parsing belongs in `UrnResolver`.
+- **`ConceptReference`** (`concept_reference.rb`) — a typed reference to another concept. Local refs use `concept_id` alone; external refs use `source` (URN prefix) + `concept_id` or a direct `urn` field. Has `local?`/`external?` predicates. No `to_gcr_hash` or `from_urn` — model-driven architecture uses lutaml for serialization; URN construction/parsing belongs in `UrnResolver`.
 - **`RelatedConcept`** (`related_concept.rb`) — a concept with a typed relationship. Relationship types cover ISO 10241-1 (deprecates/supersedes/superseded_by/compare/contrast/see), ISO 25964/SKOS (broader/narrower/broader_generic/narrower_generic/broader_partitive/narrower_partitive/broader_instantial/narrower_instantial/equivalent/close_match/broad_match/narrow_match/related_match), ISO 12620/TBX (homograph/false_friend/related_concept/related_concept_broader/related_concept_narrower/sequentially_related_concept/spatially_related_concept/temporally_related_concept), and designation-level (abbreviated_form_for/short_form_for). Types are defined in `config.yml` under `related_concept.type`.
 
 #### V3 `related` placement (MECE)
@@ -181,7 +181,7 @@ The `exe/glossarist` executable uses Thor. Commands:
 
 ### Dependencies
 
-- `lutaml-model` (~> 0.8.15) — serialization framework (YAML/XML/JSON-LD/Turtle)
+- `lutaml` (~> 0.12.0) — serialization framework (YAML/XML/JSON-LD/Turtle)
 - `lutaml-store` (~> 0.3) — package store backing GlossaryStore
 - `relaton` (~> 3.1) — bibliography database integration (relaton-3 monogem final line); resolves from released gems, no git pins
 - `sts` (~> 0.6) — ISO/NISO STS model for `Sts::Importer`
@@ -206,7 +206,7 @@ V2 and V3 namespace classes (e.g. `V2::ManagedConceptData`, `V3::ManagedConceptD
 Do not attempt to "parameterize" or "collapse" these into the base class:
 
 - **OCP**: Adding a new schema version = adding a new subclass, not modifying the base. This is the pattern working as intended.
-- **lutaml-model DSL is class-level**: `attribute` and `key_value` mappings are declarative DSL invoked at class definition time. They cannot be meaningfully "parameterized" at the instance level without metaprogramming (`Class.new`), which is worse than the current clear, declarative pattern.
+- **lutaml DSL is class-level**: `attribute` and `key_value` mappings are declarative DSL invoked at class definition time. They cannot be meaningfully "parameterized" at the instance level without metaprogramming (`Class.new`), which is worse than the current clear, declarative pattern.
 - **Structural similarity ≠ accidental duplication**: The fact that V2 and V3 `ManagedConceptData` look similar is because V3 evolved from V2. Their `localizations_from_yaml` callbacks differ in which class they instantiate, their `key_value` mappings differ in which fields are mapped, and V2 has custom `related` handling that V3 doesn't. These differences will diverge further as the schemas evolve.
 - **Three similar lines is better than a wrong abstraction**: The global instruction applies directly here.
 
@@ -222,4 +222,4 @@ See `TODO.improve/` for detailed plans.
 
 - **Collapse V2/V3 ManagedConceptData** — Version subclasses are a real seam, not duplication. See "Schema Version Subclasses Are NOT Duplication" above.
 - **Extract validation reporter from CLI::ValidateCommand** — 159 lines of terminal formatting in a CLI command is normal. Creating 4 reporter classes to replace a 3-way case statement (where 2 branches are 1 line each) is premature abstraction. CLI commands are leaf nodes, not extension points.
-- **Refactor ConceptToGlossTransform** — The transform is already deep (3 public methods, 343 lines of implementation). Moving mapping to domain models would violate model-driven by leaking RDF knowledge into the domain layer. Using lutaml-model views can't handle the type dispatching and URI construction the transform does. The module has locality (all mapping in one place) and leverage (one interface, N callers).
+- **Refactor ConceptToGlossTransform** — The transform is already deep (3 public methods, 343 lines of implementation). Moving mapping to domain models would violate model-driven by leaking RDF knowledge into the domain layer. Using lutaml views can't handle the type dispatching and URI construction the transform does. The module has locality (all mapping in one place) and leverage (one interface, N callers).

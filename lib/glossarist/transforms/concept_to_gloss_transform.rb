@@ -3,10 +3,10 @@
 module Glossarist
   module Transforms
     # Transforms Glossarist domain model objects into ontology-faithful RDF
-    # using lutaml-model serializable view classes.
+    # using lutaml serializable view classes.
     #
     # Creates GlossConcept/GlossLocalizedConcept/GlossDesignation instances
-    # and delegates Turtle/JSON-LD serialization to lutaml-model.
+    # and delegates Turtle/JSON-LD serialization to lutaml.
     class ConceptToGlossTransform
       GLOSS  = Rdf::Namespaces::GlossaristNamespace.uri
       SKOS   = Rdf::Namespaces::SkosNamespace.uri

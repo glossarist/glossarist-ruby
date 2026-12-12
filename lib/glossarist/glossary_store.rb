@@ -389,7 +389,7 @@ module Glossarist
         raise Errors::ParseError.new(filename: f, line: e.line)
       rescue Lutaml::Model::InvalidFormatError => e
         # A file whose stream parses to nothing is skipped, not fatal:
-        # lutaml-model raises for fully-invalid streams so the collection
+        # lutaml raises for fully-invalid streams so the collection
         # can keep loading the rest of the dataset.
         warn "Skipping unparseable concept file #{f}: #{e.message[0, 80]}"
         next

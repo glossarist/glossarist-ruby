@@ -28,7 +28,7 @@ module Glossarist
 
     # Concept Methods
     # Language code should be exactly 3 char long.
-    # TODO: use min_length, max_length once added in lutaml-model
+    # TODO: use min_length, max_length once added in lutaml
     attribute :language_code, :string, pattern: /^.{3}$/
     attribute :script, :string
     attribute :system, :string

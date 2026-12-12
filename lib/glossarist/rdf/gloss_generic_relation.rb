@@ -6,7 +6,7 @@ module Glossarist
   module Rdf
     # RDF view for V3::GenericHyperedge. Inherits structure and
     # helpers from GlossNaryRelation. The `rdf do` block re-declares
-    # the predicates because lutaml-model's `rdf` DSL replaces the
+    # the predicates because lutaml's `rdf` DSL replaces the
     # parent mapping (not extends).
     class GlossGenericRelation < GlossNaryRelation
       attribute :generic_member_ids, :string, collection: true

@@ -4,7 +4,7 @@ module Glossarist
   # Hardening against the silent-serialization-loss trap documented in
   # lutaml/lutaml-model#1272.
   #
-  # lutaml-model's render policy skips attributes that are still flagged as
+  # lutaml's render policy skips attributes that are still flagged as
   # using their default value, and only a setter call clears that flag. A
   # model built via bare `.new` therefore keeps its default `data` object
   # flagged forever: in-place mutation of the materialized default
@@ -17,7 +17,7 @@ module Glossarist
   # which never clears the flag, so the mutated entries silently vanish.
   #
   # This module intercepts the readers: reading a still-default object
-  # marks it writer-set (lutaml-model's public `value_set_for`) before
+  # marks it writer-set (lutaml's public `value_set_for`) before
   # handing it out, so every delegating accessor — and every direct
   # mutation by callers — serializes the mutated content. Models built
   # through the load path are unaffected: the deserializer already clears
