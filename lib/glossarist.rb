@@ -55,6 +55,7 @@ module Glossarist
   autoload :Config,                   "glossarist/config"
   autoload :DefaultMaterialization,   "glossarist/default_materialization"
   autoload :LocalizedString,          "glossarist/localized_string"
+  autoload :LutamlUsingDefaultExt,    "glossarist/lutaml_using_default_ext"
   autoload :NonConceptEntity,         "glossarist/non_concept_entity"
   autoload :SharedNonConceptEntity,   "glossarist/shared_non_concept_entity"
   autoload :NonVerbalReference,       "glossarist/non_verbal_reference"
@@ -141,3 +142,7 @@ module Glossarist
     yield(config) if block_given?
   end
 end
+
+# The lutaml 0.12 default-tracking guard must be prepended before any model
+# is built; the file prepends itself when it loads.
+Glossarist::LutamlUsingDefaultExt
