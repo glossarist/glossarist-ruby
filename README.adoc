@@ -1,15 +1,15 @@
 :glossarist_model_url: https://github.com/glossarist/concept-model/tree/main
-:glossarist_model_v2_schema_url: https://github.com/glossarist/concept-model/tree/main/yaml_schemas
+:glossarist_model_schemas_url: https://github.com/glossarist/concept-model/tree/main/schemas
 
 = Glossarist
 
 Glossarist gem implements the {glossarist_model_url}[Glossarist model] in ruby. All the entities in the model are available as classes and all the attributes are available as methods of those classes.
-This gem also allows you to read/write data to concept dataset or create your own collection and save that to glossarist model V2 dataset.
+This gem also allows you to read/write data to concept datasets or create your own collection and save it as a Glossarist model V2 or V3 dataset.
 
 Documentation: https://www.glossarist.org/docs/software/glossarist-ruby[Glossarist Ruby docs] — part of the https://www.glossarist.org/docs/software/[Glossarist suite] (8 products, one concept model).
 
 
-The YAML schema for `concept` and `localized_concept` is available at {glossarist_model_v2_schema_url}[Concept model/yaml_schemas]
+The YAML schemas for V2 and V3 (including `concept` and `localized_concept`) are available at {glossarist_model_schemas_url}[Concept model/schemas].
 
 == Installation
 
