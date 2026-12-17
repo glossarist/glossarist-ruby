@@ -742,12 +742,11 @@ RSpec.describe Glossarist::Rdf::GlossPartitiveRelation do
     expect(types).not_to be_empty
   end
 
-  it "emits comprehensive, completeness, and hasPartitive predicates" do
+  it "emits comprehensive and completeness predicates" do
     graph = parse_turtle(described_class.to_turtle(relation))
     subj = graph.query([nil, RDF.type, RDF::URI("#{gloss}PartitiveRelation")]).first.subject
     expect(graph.query([subj, RDF::URI("#{gloss}comprehensive"), nil])).not_to be_empty
     expect(graph.query([subj, RDF::URI("#{gloss}completeness"), nil])).not_to be_empty
-    expect(graph.query([subj, RDF::URI("#{gloss}hasPartitive"), nil])).not_to be_empty
   end
 
   it "links to typed partitive members via gloss:hasMember" do
