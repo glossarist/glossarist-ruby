@@ -21,8 +21,6 @@ module Glossarist
 
         predicate :comprehensive, namespace: Namespaces::GlossaristNamespace,
                                   to: :comprehensive_uri, uri_reference: true
-        predicate :hasPartitive, namespace: Namespaces::GlossaristNamespace,
-                                 to: :partitive_member_ids, uri_reference: true
         predicate :completeness, namespace: Namespaces::GlossaristNamespace,
                                  to: :completeness, uri_reference: true
         predicate :criterion, namespace: Namespaces::GlossaristNamespace,
