@@ -37,7 +37,7 @@ RSpec.describe "Issue 104 YAML compatibility" do
       end
 
       it "writes the status only under data, never as a top-level key" do
-        output = YAML.safe_load(model_class.from_yaml(localized_yaml).to_yaml)
+        output = YAML.safe_load(model_class.from_yaml(localized_yaml).to_yaml, aliases: true)
 
         expect(output).not_to have_key("status")
         expect(output["data"]["entry_status"]).to eq("valid")
