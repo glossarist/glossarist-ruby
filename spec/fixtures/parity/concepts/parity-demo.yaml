@@ -1,0 +1,61 @@
+---
+data:
+  identifier: '1.1'
+  localized_concepts:
+    eng: 11111111-1111-4111-8111-111111111111
+    fra: 22222222-2222-4222-8222-222222222222
+  domains:
+  - concept_id: section-1
+    source: urn:example:pub:vocab:2026
+    ref_type: section
+  sources:
+  - origin:
+      ref:
+        source: Example Standard 2026
+      locality:
+        type: clause
+        reference_from: '4.1'
+    type: authoritative
+related:
+- type: supersedes
+  ref:
+    source: urn:example:pub:vocab:2019
+    id: '1.1'
+status: valid
+id: 33333333-3333-4333-8333-333333333333
+schema_version: '3'
+---
+data:
+  dates:
+  - date: '2026-01-01T00:00:00+00:00'
+    type: accepted
+  definition:
+  - content: distance between two points
+  notes:
+  - content: Measured in metres.
+  terms:
+  - type: expression
+    normative_status: preferred
+    designation: length
+  - type: abbreviation
+    normative_status: admitted
+    designation: L
+    related:
+    - type: short_form_for
+      target: length
+  language_code: eng
+  entry_status: valid
+id: 11111111-1111-4111-8111-111111111111
+---
+data:
+  definition:
+  - content: distance entre deux points
+  notes:
+  - content: Mesurée en mètres.
+  terms:
+  - type: expression
+    normative_status: preferred
+    designation: longueur
+  language_code: fra
+  entry_status: valid
+id: 22222222-2222-4222-8222-222222222222
