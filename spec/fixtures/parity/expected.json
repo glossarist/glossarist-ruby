@@ -1,0 +1,44 @@
+{
+  "id": "1.1",
+  "status": "valid",
+  "schema_version": "3",
+  "localizations": {
+    "eng": {
+      "entry_status": "valid",
+      "terms": [
+        { "type": "expression", "designation": "length", "normative_status": "preferred" },
+        {
+          "type": "abbreviation",
+          "designation": "L",
+          "normative_status": "admitted",
+          "related": [{ "type": "short_form_for", "target": "length" }]
+        }
+      ],
+      "definition": ["distance between two points"],
+      "notes": ["Measured in metres."],
+      "dates": [{ "date": "2026-01-01T00:00:00+00:00", "type": "accepted" }]
+    },
+    "fra": {
+      "entry_status": "valid",
+      "terms": [
+        { "type": "expression", "designation": "longueur", "normative_status": "preferred" }
+      ],
+      "definition": ["distance entre deux points"],
+      "notes": ["Mesurée en mètres."],
+      "dates": []
+    }
+  },
+  "related": [
+    { "type": "supersedes", "ref": { "source": "urn:example:pub:vocab:2019", "id": "1.1" } }
+  ],
+  "domains": [
+    { "concept_id": "section-1", "source": "urn:example:pub:vocab:2026", "ref_type": "section" }
+  ],
+  "sources": [
+    {
+      "type": "authoritative",
+      "ref": { "source": "Example Standard 2026" },
+      "locality": { "type": "clause", "reference_from": "4.1" }
+    }
+  ]
+}
