@@ -33,11 +33,11 @@ RSpec.describe "Cross-repo fixture parity" do
     out
   end
 
-  def project(mc)
-    concept_hash = mc.to_hash
+  def project(managed)
+    concept_hash = managed.to_hash
     data = concept_hash["data"] || {}
     localizations = %w[eng fra].each_with_object({}) do |lang, out|
-      localization = mc.localization(lang)&.to_hash&.dig("data")
+      localization = managed.localization(lang)&.to_hash&.dig("data")
       next out[lang] = nil unless localization
 
       out[lang] = {
