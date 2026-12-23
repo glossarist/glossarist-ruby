@@ -22,13 +22,15 @@ module Glossarist
     # mapping. Both MULTIPLICITY constants and MULTIPLICITY_VALUES are
     # derived from this single table; no duplicate string literals.
     module Multiplicity
-      NAME_BY_PAIR = {
-        %w[required exactly_one] => "compulsory",
-        %w[optional exactly_one] => "optional",
-        %w[required multiple] => "compulsory_multiple",
-        %w[optional multiple] => "optional_multiple",
-        %w[required at_least_one] => "compulsory_at_least_one",
-      }.freeze
+      NAME_BY_PAIR = Ractor.make_shareable(
+        {
+          %w[required exactly_one] => "compulsory",
+          %w[optional exactly_one] => "optional",
+          %w[required multiple] => "compulsory_multiple",
+          %w[optional multiple] => "optional_multiple",
+          %w[required at_least_one] => "compulsory_at_least_one",
+        },
+      )
 
       # Precomputed reverse map: ISO name → (presence, count) pair.
       # Avoids NAME_BY_PAIR.find for O(1) reverse lookup. Mirrors the

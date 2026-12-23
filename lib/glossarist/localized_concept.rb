@@ -11,7 +11,7 @@ module Glossarist
       map %i[review_type reviewType], to: :review_type
     end
 
-    NIL_COLLECTION_KEYS = %w[definition examples notes].freeze
+    NIL_COLLECTION_KEYS = %w[definition examples notes].map(&:freeze).freeze
 
     def self.of_yaml(hash, options = {})
       if hash.is_a?(Hash) && (data = hash["data"]).is_a?(Hash)

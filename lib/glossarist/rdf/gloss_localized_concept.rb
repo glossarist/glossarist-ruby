@@ -8,12 +8,15 @@ module Glossarist
     class GlossLocalizedConcept < Lutaml::Model::Serializable
       include EmitsExtraTriples
 
-      SKOS_PREF_LABEL   = RDF::URI("http://www.w3.org/2004/02/skos/core#prefLabel")
-      SKOS_ALT_LABEL    = RDF::URI("http://www.w3.org/2004/02/skos/core#altLabel")
-      SKOS_HIDDEN_LABEL = RDF::URI("http://www.w3.org/2004/02/skos/core#hiddenLabel")
-      SKOS_DEFINITION   = RDF::URI("http://www.w3.org/2004/02/skos/core#definition")
-      SKOS_SCOPE_NOTE   = RDF::URI("http://www.w3.org/2004/02/skos/core#scopeNote")
-      SKOS_EXAMPLE      = RDF::URI("http://www.w3.org/2004/02/skos/core#example")
+      # SKOS predicate IRIs as frozen strings (shareable global read-only
+      # content); RDF::URI objects wrap a Mutex and cannot be shared
+      # across Ractors, so each use site builds its own.
+      SKOS_PREF_LABEL   = "http://www.w3.org/2004/02/skos/core#prefLabel"
+      SKOS_ALT_LABEL    = "http://www.w3.org/2004/02/skos/core#altLabel"
+      SKOS_HIDDEN_LABEL = "http://www.w3.org/2004/02/skos/core#hiddenLabel"
+      SKOS_DEFINITION   = "http://www.w3.org/2004/02/skos/core#definition"
+      SKOS_SCOPE_NOTE   = "http://www.w3.org/2004/02/skos/core#scopeNote"
+      SKOS_EXAMPLE      = "http://www.w3.org/2004/02/skos/core#example"
 
       attribute :concept_id, :string
       attribute :language_code, :string
@@ -100,17 +103,17 @@ module Glossarist
         end
 
         Array(definitions).each do |d|
-          triples << RDF::Statement.new(subject_uri, SKOS_DEFINITION,
+          triples << RDF::Statement.new(subject_uri, RDF::URI(SKOS_DEFINITION),
                                         self.class.rdf_literal(d.content, lang))
         end
 
         Array(notes).each do |n|
-          triples << RDF::Statement.new(subject_uri, SKOS_SCOPE_NOTE,
+          triples << RDF::Statement.new(subject_uri, RDF::URI(SKOS_SCOPE_NOTE),
                                         self.class.rdf_literal(n.content, lang))
         end
 
         Array(examples).each do |e|
-          triples << RDF::Statement.new(subject_uri, SKOS_EXAMPLE,
+          triples << RDF::Statement.new(subject_uri, RDF::URI(SKOS_EXAMPLE),
                                         self.class.rdf_literal(e.content, lang))
         end
 
@@ -121,9 +124,9 @@ module Glossarist
         def skos_label_predicate(designation)
           status = designation.normative_status.to_s.split("/").last
           case status
-          when "preferred" then SKOS_PREF_LABEL
-          when "deprecated" then SKOS_HIDDEN_LABEL
-          else SKOS_ALT_LABEL
+          when "preferred" then RDF::URI(SKOS_PREF_LABEL)
+          when "deprecated" then RDF::URI(SKOS_HIDDEN_LABEL)
+          else RDF::URI(SKOS_ALT_LABEL)
           end
         end
 

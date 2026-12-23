@@ -15,7 +15,7 @@ module Glossarist
     # context, ontology) and load them at runtime via ShaclValidator.
     module SyncModel
       REPO = "glossarist/concept-model"
-      OUT_DIR = File.expand_path("data/concept-model", File.join(__dir__, "..", "..", ".."))
+      OUT_DIR = File.expand_path("data/concept-model", File.join(__dir__, "..", "..", "..")).freeze
 
       TARGETS = {
         "prefixes.ttl" => %w[

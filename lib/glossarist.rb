@@ -147,13 +147,16 @@ module Glossarist
   # Glossarist::UrnResolver) stays per-Ractor.
   #
   # Call from the main Ractor after loading the gem and before spawning
-  # workers; idempotent. Publishes the hyperedge lookup tables and, on
-  # lutaml releases that provide it, each model class's Ractor state.
+  # workers; idempotent. Publishes the hyperedge lookup tables, the
+  # reference extractor and validation rule registries, and, on lutaml
+  # releases that provide it, each model class's Ractor state.
   def self.publish_ractor_state!
     return unless defined?(::Ractor) &&
       ::Ractor.current == ::Ractor.main
 
     V3::HyperedgeRegistry.publish_ractor_state!
+    ReferenceExtractor.publish_ractor_state!
+    Validation::Rules::Registry.publish_ractor_state!
     if defined?(::Lutaml::Model::RactorContext)
       ObjectSpace.each_object(Class)
         .select { |klass| klass < ::Lutaml::Model::Serializable }
