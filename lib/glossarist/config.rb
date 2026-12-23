@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
-require "singleton"
-
 module Glossarist
+  # Dataset-level settings (registered classes, extension attributes,
+  # default language). One instance per Ractor: the main Ractor keeps
+  # it on the class, workers get their own copy — class and module
+  # instance variables are not writable from non-main Ractors.
   class Config
-    include Singleton
+    INSTANCE_SLOT = :__glossarist_config_instance__
 
     DEFAULT_CLASSES = {
       localized_concept: Glossarist::LocalizedConcept,
@@ -47,6 +49,14 @@ module Glossarist
     end
 
     class << self
+      def instance
+        if Ractor.current == Ractor.main
+          @instance ||= new
+        else
+          Ractor.current[INSTANCE_SLOT] ||= new
+        end
+      end
+
       def class_for(name)
         instance.class_for(name)
       end

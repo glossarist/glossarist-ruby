@@ -86,8 +86,14 @@ module Glossarist
     # (concept-model: gloss:hasChildSection / gloss:hasParentSection are
     # owl:TransitiveProperty.)
     def section_ancestor_ids(target_id)
+      index = frozen? ? build_section_parent_index : section_parent_index
+      index[target_id] || []
+    end
+
+    # A shareable (frozen) register cannot take the memo, so callers fall
+    # back to rebuilding the index.
+    def section_parent_index
       @section_parent_index ||= build_section_parent_index
-      @section_parent_index[target_id] || []
     end
 
     # Returns all section IDs that a concept belongs to, including
@@ -169,13 +175,18 @@ module Glossarist
     # One flattened section-id list, computed once: derivation runs per
     # concept without explicit section domains, and re-walking the whole
     # section tree per concept is quadratic on large registers (ISO
-    # 10303-2: 7,363 concepts x 1,240 sections).
+    # 10303-2: 7,363 concepts x 1,240 sections). A shareable (frozen)
+    # register cannot take the memo, so it rebuilds the list instead.
     def all_section_ids
-      @all_section_ids ||= begin
-        ids = []
-        walk_section_tree(sections, []) { |section, _| ids << section.id }
-        ids
-      end
+      return flatten_section_ids if frozen?
+
+      @all_section_ids ||= flatten_section_ids
+    end
+
+    def flatten_section_ids
+      ids = []
+      walk_section_tree(sections, []) { |section, _| ids << section.id }
+      ids
     end
   end
 end

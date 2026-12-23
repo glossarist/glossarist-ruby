@@ -100,8 +100,12 @@ module Glossarist
       texts
     end
 
+    # V2 concept data carries no annotations (the V3 subclass declares the
+    # attribute); the empty collection is built per call instead of being
+    # memoized, so a shareable (frozen) instance stays readable from a
+    # non-main Ractor.
     def annotations
-      @annotations ||= Collections::DetailedDefinitionCollection.new
+      Collections::DetailedDefinitionCollection.new
     end
   end
 end

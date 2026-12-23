@@ -194,9 +194,16 @@ module Glossarist
     Glossarist::GlossaryDefinition::RELATED_CONCEPT_TYPES.each do |type|
       # List of related concepts of the specified type.
       # @return [Array<RelatedConcept>]
-      define_method("#{type}_concepts") do
-        related&.select { |concept| concept.type == type.to_s } || []
-      end
+      # The body is made shareable: a define_method block is an
+      # un-shareable Proc, so calling the generated method from a non-main
+      # Ractor raises. The captured name must be frozen to be shareable.
+      relation_type = type.freeze
+      define_method("#{relation_type}_concepts",
+                    Ractor.make_shareable(-> {
+                      related&.select do |concept|
+                        concept.type == relation_type.to_s
+                      end || []
+                    }))
     end
   end
 end
