@@ -9,7 +9,7 @@ module Glossarist
       autoload :GcrContext,      "glossarist/validation/rules/gcr_context"
       autoload :ConceptContext,  "glossarist/validation/rules/concept_context"
 
-      RULES_DIR = File.join(__dir__, "rules")
+      RULES_DIR = File.join(__dir__, "rules").freeze
 
       # Eagerly load all rule files so they self-register via Base.inherited.
       # Adding a new rule file requires zero changes here — just drop it in.

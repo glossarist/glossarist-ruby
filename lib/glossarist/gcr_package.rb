@@ -15,10 +15,12 @@ module Glossarist
 
     KNOWN_COMPILED_FORMATS = COMPILED_EXTENSIONS.keys.freeze
 
-    DATASET_ASSETS = [
-      { path: "bibliography.yaml", type: :file, attr: :bibliography },
-      { path: "images", type: :directory },
-    ].freeze
+    DATASET_ASSETS = Ractor.make_shareable(
+      [
+        { path: "bibliography.yaml", type: :file, attr: :bibliography },
+        { path: "images", type: :directory },
+      ],
+    )
 
     attr_reader :zip_path, :metadata, :concepts, :bibliography
 

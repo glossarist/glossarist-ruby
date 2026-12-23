@@ -15,10 +15,11 @@ module Glossarist
       DCT    = Rdf::Namespaces::DctermsNamespace.uri
       RDF_NS = Rdf::Namespaces::RdfNamespace.uri
 
-      REL_PROPERTY_MAP = Rdf::RelationshipPredicates::ALL_REL_PREDICATES
-        .transform_values { |ns, name| ns[name] }
-        .transform_keys(&:to_s)
-        .freeze
+      REL_PROPERTY_MAP = Ractor.make_shareable(
+        Rdf::RelationshipPredicates::ALL_REL_PREDICATES
+          .transform_values { |ns, name| ns[name] }
+          .transform_keys(&:to_s),
+      )
 
       # Maps each Designation subclass to the method that builds its RDF
       # counterpart. Lookup is by exact class — a Designation instance is

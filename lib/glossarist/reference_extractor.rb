@@ -14,18 +14,43 @@ module Glossarist
       def register_identifier_resolver(prefix, &resolver)
         @identifier_resolvers << IdentifierResolver.new(prefix: prefix,
                                                         resolver: resolver)
+        @published_snapshot = nil
       end
 
       def register_pattern(name:, regex:, &resolver)
         @patterns << Pattern.new(name: name, regex: regex, resolver: resolver)
+        @published_snapshot = nil
       end
 
       def patterns
+        snapshot = @published_snapshot
+        return snapshot[:patterns] if snapshot
+
         @patterns.dup
       end
 
       def identifier_resolvers
+        snapshot = @published_snapshot
+        return snapshot[:identifier_resolvers] if snapshot
+
         @identifier_resolvers.dup
+      end
+
+      # Publish the registered patterns and resolvers as global read-only
+      # content (Context architecture): a frozen shareable snapshot that
+      # workers read instead of the main-owned registry arrays. Main
+      # Ractor only; idempotent.
+      def publish_ractor_state!
+        return unless defined?(::Ractor) &&
+          ::Ractor.current == ::Ractor.main
+
+        @published_snapshot = ::Ractor.make_shareable(
+          {
+            patterns: @patterns.dup,
+            identifier_resolvers: @identifier_resolvers.dup,
+          },
+        )
+        nil
       end
     end
 

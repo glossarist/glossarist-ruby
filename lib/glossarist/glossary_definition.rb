@@ -4,8 +4,9 @@ require "yaml"
 
 module Glossarist
   module GlossaryDefinition
-    config = YAML.load_file(File.expand_path("../../config.yml",
-                                             __dir__)) || {}
+    config = Ractor.make_shareable(
+      YAML.load_file(File.expand_path("../../config.yml", __dir__)) || {},
+    )
 
     CONCEPT_SOURCE_STATUSES = config.dig("concept_source", "status").freeze
 
