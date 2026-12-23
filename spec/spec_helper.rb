@@ -17,11 +17,6 @@ RSpec.configure do |config|
   end
 end
 
-require "nokogiri"
-Lutaml::Model::Config.configure do |config|
-  config.xml_adapter_type = :nokogiri
-end
-
 require "canon"
 Canon::Config.configure do |config|
   config.xml.match.profile = :spec_friendly

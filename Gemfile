@@ -2,7 +2,6 @@
 source "https://rubygems.org"
 gemspec
 gem "canon"
-gem "nokogiri"
 gem "rake", "~> 13.0"
 gem "rdf-turtle", "~> 3.3"
 gem "rspec", "~> 3.0"
