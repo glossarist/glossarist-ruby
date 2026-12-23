@@ -4,6 +4,7 @@ module Glossarist
   class UrnResolver
     ELECTROPEDIA_BASE = "https://www.electropedia.org/iev/iev.nsf/display?openform&ievref="
     ISO_OBP_BASE = "https://www.iso.org/obp/ui/#"
+    INSTANCE_SLOT = :__glossarist_urn_resolver_instance__
 
     def initialize
       @schemes = {}
@@ -23,8 +24,15 @@ module Glossarist
     end
 
     class << self
+      # Per-Ractor instance: the scheme blocks are created by whichever
+      # Ractor builds it, and class/module instance variables are not
+      # writable from non-main Ractors.
       def instance
-        @instance ||= new
+        if Ractor.current == Ractor.main
+          @instance ||= new
+        else
+          Ractor.current[INSTANCE_SLOT] ||= new
+        end
       end
 
       def resolve(urn_or_reference)
