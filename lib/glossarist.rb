@@ -157,7 +157,8 @@ module Glossarist
     V3::HyperedgeRegistry.publish_ractor_state!
     ReferenceExtractor.publish_ractor_state!
     Validation::Rules::Registry.publish_ractor_state!
-    if defined?(::Lutaml::Model::RactorContext)
+    if defined?(::Lutaml::Model::Serializable) &&
+        ::Lutaml::Model::Serializable.respond_to?(:publish_ractor_state!)
       ObjectSpace.each_object(Class)
         .select { |klass| klass < ::Lutaml::Model::Serializable }
         .each(&:publish_ractor_state!)
