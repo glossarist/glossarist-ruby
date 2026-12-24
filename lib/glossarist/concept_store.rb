@@ -2,7 +2,7 @@
 
 module Glossarist
   class ConceptStore
-    # Serializes ConceptDocument for storage in lutaml-store.
+    # Serializes ConceptDocument for storage in Lutaml::Store.
     # Stores the YAML stream string to preserve the full concept + localizations.
     class ConceptDocumentSerializer
       def serialize(concept_document)

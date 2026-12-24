@@ -199,7 +199,7 @@ RSpec.describe Glossarist::Units::Ingestor do
 
       store = Glossarist::GlossaryStore.new.load(gcr)
       expect(store.each_concept.to_a.length).to eq(4)
-      # lutaml-store's zip reads leave unclosed input streams holding the
+      # Lutaml::Store's zip reads leave unclosed input streams holding the
       # archive open; reclaim them so tmpdir cleanup works on Windows.
       GC.start
     end
