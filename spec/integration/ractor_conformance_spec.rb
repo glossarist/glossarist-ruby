@@ -10,11 +10,9 @@ require "open3"
 # Ractor, the remaining examples of this suite fail in the main Ractor
 # (lutaml's lazy class-level state), so the suite process never creates one.
 #
-# Pending until lutaml#1854 ships: Collection @collection_ivar_name and
-# @indexes are fixed in lutaml/lutaml#1855, and the remaining
-# @choice_attributes gap needs lutaml's descriptor-snapshot treatment.
-RSpec.describe "Ractor conformance",
-               pending: "blocked on lutaml#1854 (Collection/Choice state in workers)" do
+# Unblocked by lutaml 0.12.44 (Collection @collection_ivar_name/@indexes
+# fix in lutaml/lutaml#1855, the Choice/Context work in #1860/#1890).
+RSpec.describe "Ractor conformance" do
   let(:dataset_path) do
     File.expand_path("../fixtures/isotc211", __dir__)
   end
