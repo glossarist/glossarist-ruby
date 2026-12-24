@@ -14,7 +14,7 @@ module Glossarist
   # file (#to_yaml / .from_yaml) and the in-memory store (#to_hash /
   # .from_hash) — no special-case serialization.
   #
-  # +shortname+ is internal bookkeeping only: lutaml-store's PackageStore needs
+  # +shortname+ is internal bookkeeping only: Lutaml::Store's PackageStore needs
   # a key field to store the bibliography as a single record. It is never
   # serialized — only the +bibliography+ key appears in the file.
   class BibliographyData < Lutaml::Model::Serializable

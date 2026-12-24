@@ -95,7 +95,7 @@ RSpec.describe Glossarist::ConceptStore do
       expect(store.count).to eq(2)
     end
 
-    it "loads concepts through lutaml-store" do
+    it "loads concepts through Lutaml::Store" do
       store = described_class.new
       store.load_glossary(glossary_dir)
 
@@ -212,7 +212,7 @@ RSpec.describe Glossarist::ConceptStore do
 
   describe "filename ≠ UUID (files named by clause identifier)" do
     # Regression: when files are named by clause identifier (e.g. 3.1.1.1.yaml)
-    # rather than by UUID, the lutaml-store record key is the clause. The
+    # rather than by UUID, the Lutaml::Store record key is the clause. The
     # ConceptDocumentSerializer used to unconditionally overwrite
     # concept.uuid with doc.id (the record key), losing the real UUID that
     # was correctly parsed from the YAML stream.
