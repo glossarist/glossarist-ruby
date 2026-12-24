@@ -59,4 +59,16 @@ RSpec.describe "Ractor conformance" do
 
     expect(result).to eq("0")
   end
+
+  it "computes UUID v5 and v3 in a non-main Ractor" do
+    result = in_child_ractor(
+      "x",
+      "ns = Glossarist::Utilities::UUID::URL_NAMESPACE; " \
+      "[Glossarist::Utilities::UUID.uuid_v5(ns, a[0]), " \
+      "Glossarist::Utilities::UUID.uuid_v3(ns, a[0])].join(',')",
+    )
+
+    expect(result).to eq("4cd605e7-afa2-5360-b5b9-c5e9fb5c76f4," \
+                         "60a7f89c-e446-309c-8b4f-460bfdfd0dee")
+  end
 end
