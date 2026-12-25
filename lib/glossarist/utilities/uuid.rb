@@ -23,8 +23,10 @@ module Glossarist
       def self.uuid_from_hash(hash_class, namespace, name)
         if [Digest::MD5, OpenSSL::Digest::MD5].include?(hash_class)
           version = 3
+          algorithm = "MD5"
         elsif [Digest::SHA1, OpenSSL::Digest::SHA1].include?(hash_class)
           version = 5
+          algorithm = "SHA1"
         else
           raise ArgumentError,
                 "Expected OpenSSL::Digest::SHA1 or OpenSSL::Digest::MD5, got #{hash_class.name}."
@@ -32,7 +34,11 @@ module Glossarist
 
         uuid_namespace = pack_uuid_namespace(namespace)
 
-        hash = hash_class.new
+        # Not hash_class.new: the per-digest subclasses (e.g.
+        # OpenSSL::Digest::SHA1) are defined with an unshareable Proc, so
+        # a non-main Ractor raises when calling their .new.
+        # OpenSSL::Digest.new(name) is shareable and digests identically.
+        hash = OpenSSL::Digest.new(algorithm)
         hash.update(uuid_namespace)
         hash.update(name)
 
