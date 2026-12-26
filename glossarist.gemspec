@@ -31,7 +31,7 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "lutaml", "~> 0.12.23"
+  spec.add_dependency "lutaml", "~> 0.12.48"
   spec.add_dependency "paint", "~> 2.3"
   spec.add_dependency "rdf-turtle", "~> 3.3"
   spec.add_dependency "relaton", "~> 3.1"
