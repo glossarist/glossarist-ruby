@@ -23,6 +23,7 @@ rescue ArgumentError
 end
 
 module Glossarist
+  autoload :Alignment,                "glossarist/alignment"
   autoload :Asset,                    "glossarist/asset"
   autoload :AssetReference,           "glossarist/asset_reference"
   autoload :BibliographicReference,   "glossarist/bibliographic_reference"

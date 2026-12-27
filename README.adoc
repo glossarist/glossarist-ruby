@@ -977,6 +977,35 @@ result.old_only_count   # concepts only in old set
 result.diffs            # Array of ConceptDiff with similarity scores
 ----
 
+=== Cross-register alignment
+
+Two datasets can share a designation without sharing a concept. The alignment
+finder lists every such pair as a *candidate* mapping edge — it never writes:
+
+[,ruby]
+----
+finder = Glossarist::Alignment::CandidateFinder.new(
+  concepts_a: isotc211.concepts, concepts_b: osgeo.concepts,
+)
+report = finder.report(dataset_a: "isotc211", dataset_b: "osgeo")
+
+report.candidates.each do |candidate|
+  candidate.term                  # shared normalized label
+  candidate.term_a                # the designation as written in A
+  candidate.concept_a_uuid        # A's concept
+  candidate.suggested_type        # "exact_match" or "close_match"
+  candidate.definition_similarity # token Jaccard of the two definitions
+  candidate.ambiguous             # the label is a homonym on either side
+end
+----
+
+`exact_match` needs a definition similarity of at least 0.6; a label shared
+through a folded qualifier (`"safety (of a device)"` ↔ `"safety"`) scores 0.9
+instead of 1.0. A reviewer turns accepted candidates into `related` entries of
+type `exact_match` / `close_match` whose `ref` names the other register
+(`source` + `concept_id`, or a `urn`). The `align-candidates` command prints
+the same report as text, JSON or YAML (see <<align-candidates>>).
+
 === NonVerbRep
 
 Non-verbal representations are associated resources (images, tables, formulas) used to help define a concept (ISO 10241-1 §6.5). NonVerbRep is the concept-local form — attached directly to a concept's data; the dataset-shared form is xref:figure[Figure] / Table / Formula. Both share the same accessibility payload via `NonVerbalEntity`.
@@ -1646,6 +1675,35 @@ Compare two concept datasets and report differences.
 [,bash]
 ----
 glossarist compare PATH_OLD PATH_NEW [--format text|json|yaml]
+----
+
+=== align-candidates
+
+Propose cross-register mapping candidates (SKOS `exact_match` / `close_match`)
+between two datasets: every pair of concepts whose designations in the same
+language normalize to the same label (Unicode NFKC, case, punctuation and
+whitespace folded; parenthetical qualifiers folded at score 0.9).
+
+[,bash]
+----
+glossarist align-candidates DATASET_A DATASET_B [--lang eng] [--format json]
+                       [--min-score 0.9] [--exclude-ambiguous] [--report FILE]
+----
+
+`--exclude-ambiguous` drops labels that map to more than one concept on either
+side (homonyms); the report flags them per candidate. Ruby API:
+
+[,ruby]
+----
+finder = Glossarist::Alignment::CandidateFinder.new(
+  concepts_a: store_a.concepts,
+  concepts_b: store_b.concepts,
+  languages: ["eng"],
+)
+report = finder.report(dataset_a: "isotc211", dataset_b: "osgeo")
+report.candidates.first.suggested_type        # "exact_match" | "close_match"
+report.candidates.first.definition_similarity # token Jaccard of the definitions
+report.candidates.first.ambiguous             # homonym on either side?
 ----
 
 === upgrade
