@@ -10,6 +10,7 @@ module Glossarist
     autoload :ImportCommand,   "#{__dir__}/cli/import_command"
     autoload :ExportCommand,   "#{__dir__}/cli/export_command"
     autoload :CompareCommand,  "#{__dir__}/cli/compare_command"
+    autoload :AlignCommand,    "#{__dir__}/cli/align_command"
     autoload :UnitsImportCommand, "#{__dir__}/cli/units_import_command"
     autoload :ProposalCommand, "#{__dir__}/cli/proposal_command"
     desc "generate_latex", "Convert Concepts to Latex format"
@@ -160,6 +161,24 @@ module Glossarist
                       desc: "Skip per-concept diff computation"
     def compare(new_path, old_path)
       CLI::CompareCommand.new(new_path, old_path, options).run
+    end
+
+    desc "align-candidates DATASET_A DATASET_B",
+         "Propose cross-register mapping candidates (exact_match / close_match) " \
+         "between two datasets that share a designation"
+    option :lang, type: :array,
+                  desc: "Restrict to these language codes (default: all shared languages)"
+    option :format, type: :string, default: "text",
+                    enum: %w[text json yaml],
+                    desc: "Output format"
+    option :report, type: :string,
+                    desc: "Write report to file"
+    option :min_score, type: :numeric, default: 0.0,
+                       desc: "Drop candidates below this score (1.0 exact label, 0.9 qualifier-folded)"
+    option :exclude_ambiguous, type: :boolean, default: false,
+                               desc: "Drop candidates whose label is a homonym on either side"
+    def align_candidates(dataset_a, dataset_b)
+      CLI::AlignCommand.new(dataset_a, dataset_b, options).run
     end
 
     desc "proposal ACTION [ARGS]",
