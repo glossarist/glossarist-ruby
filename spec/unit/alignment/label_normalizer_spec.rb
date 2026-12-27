@@ -31,6 +31,11 @@ RSpec.describe Glossarist::Alignment::LabelNormalizer do
     it "equals normalize when there is no qualifier" do
       expect(described_class.fold("Application Schema")).to eq("application schema")
     end
+
+    it "drops nested parentheticals and everything after an unmatched opener" do
+      expect(described_class.fold("sensor (measurement (primary)) unit")).to eq("sensor unit")
+      expect(described_class.fold("((((((")).to eq("")
+    end
   end
 
   describe ".variants" do

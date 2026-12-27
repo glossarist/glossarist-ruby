@@ -25,13 +25,30 @@ module Glossarist
       def fold(term)
         return "" if term.nil?
 
-        normalize(term.to_s.gsub(/\([^)]*\)/, " "))
+        normalize(strip_parentheticals(term.to_s))
       end
 
       # Variant keys for a designation, most specific first; empty strings
       # dropped so a punctuation-only term indexes nothing.
       def variants(term)
         [normalize(term), fold(term)].reject(&:empty?).uniq
+      end
+
+      # Linear scan (not a regex: `\([^)]*\)` is quadratic on "(((((…"),
+      # code-scanning rb/polynomial-redos). Drops everything inside
+      # parentheses, nested or not; an unmatched "(" drops the rest.
+      def strip_parentheticals(text)
+        depth = 0
+        text.each_char.with_object(+"") do |char, out|
+          case char
+          when "("
+            depth += 1
+          when ")"
+            depth -= 1 if depth.positive?
+          else
+            out << char if depth.zero?
+          end
+        end
       end
     end
   end
