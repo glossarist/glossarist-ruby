@@ -55,7 +55,42 @@ module Glossarist
         min_score = @options[:min_score].to_f
         selected = candidates.select { |candidate| candidate.score >= min_score }
         selected = selected.reject(&:ambiguous) if @options[:exclude_ambiguous]
-        selected
+        selected.map { |candidate| with_related_entries(candidate) }
+      end
+
+      # Paste-ready `related:` entries, once the reviewer names the
+      # registers: the entry on side X points at the OTHER register, so its
+      # ref carries that register's URN prefix and the other concept's id.
+      def with_related_entries(candidate)
+        pointing_at_a = related_entry(target_source: @options[:source_a],
+                                      target_id: candidate.concept_a_id,
+                                      target_uuid: candidate.concept_a_uuid,
+                                      term: candidate.term_a,
+                                      type: candidate.suggested_type,
+                                      language: candidate.language)
+        pointing_at_b = related_entry(target_source: @options[:source_b],
+                                      target_id: candidate.concept_b_id,
+                                      target_uuid: candidate.concept_b_uuid,
+                                      term: candidate.term_b,
+                                      type: candidate.suggested_type,
+                                      language: candidate.language)
+        return candidate unless pointing_at_a || pointing_at_b
+
+        copy = candidate.dup
+        copy.related_entry_a = pointing_at_b
+        copy.related_entry_b = pointing_at_a
+        copy
+      end
+
+      def related_entry(target_source:, target_id:, target_uuid:, term:, type:,
+                        language:)
+        return nil unless target_source && !target_source.strip.empty?
+
+        {
+          "type" => type,
+          "content" => { language => term },
+          "ref" => { "source" => target_source, "id" => target_id || target_uuid },
+        }
       end
 
       def text_report(report)

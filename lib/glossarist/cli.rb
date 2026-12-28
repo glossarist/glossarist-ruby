@@ -177,6 +177,10 @@ module Glossarist
                        desc: "Drop candidates below this score (1.0 exact label, 0.9 qualifier-folded)"
     option :exclude_ambiguous, type: :boolean, default: false,
                                desc: "Drop candidates whose label is a homonym on either side"
+    option :source_a, type: :string,
+                      desc: "URN prefix of DATASET_A's register; adds related_entry_b, a paste-ready related: entry for B pointing at A"
+    option :source_b, type: :string,
+                      desc: "URN prefix of DATASET_B's register; adds related_entry_a, a paste-ready related: entry for A pointing at B"
     def align_candidates(dataset_a, dataset_b)
       CLI::AlignCommand.new(dataset_a, dataset_b, options).run
     end
