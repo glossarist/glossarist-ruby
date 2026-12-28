@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
     "Concept models for terminology glossaries conforming ISO 10241-1."
   spec.homepage      = "https://github.com/glossarist/glossarist-ruby"
   spec.license       = "BSD-2-Clause"
-  spec.required_ruby_version = Gem::Requirement.new(">= 2.6.0")
+  spec.required_ruby_version = Gem::Requirement.new(">= 3.4.0")
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = spec.homepage
