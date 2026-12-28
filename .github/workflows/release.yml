@@ -28,6 +28,9 @@ jobs:
     uses: metanorma/ci/.github/workflows/rubygems-release.yml@main
     with:
       next_version: ${{ github.event.inputs.next_version }}
+      # The gemspec floor is >= 3.4.0 (the tested matrix); the release
+      # runner's toolchain must satisfy it.
+      ruby_version: '3.4'
     secrets:
       rubygems-api-key: ${{ secrets.GLOSSARIST_CI_RUBYGEMS_API_KEY }}
       pat_token: ${{ secrets.GLOSSARIST_CI_PAT_TOKEN }}
