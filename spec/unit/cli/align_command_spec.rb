@@ -43,6 +43,8 @@ RSpec.describe Glossarist::CLI::AlignCommand do
       lang: nil,
       min_score: 0.0,
       exclude_ambiguous: false,
+      source_a: nil,
+      source_b: nil,
     }.merge(overrides)
   end
 
@@ -112,5 +114,45 @@ RSpec.describe Glossarist::CLI::AlignCommand do
                         options(format: "json", report: report_path, min_score: 0.95)).run
 
     expect(JSON.parse(File.read(report_path))["candidates"]).to be_empty
+  end
+
+  it "adds paste-ready related entries when the register sources are given" do
+    report_path = File.join(@dir_a, "alignment.json")
+    write_dataset(@dir_a, [safety])
+    write_dataset(@dir_b, [build_concept(uuid: "b1", id: "2", terms: "Safety",
+                                         definition: "state of being free from harm")])
+
+    described_class.new(
+      @dir_a, @dir_b,
+      options(format: "json", report: report_path,
+              source_a: "urn:glossarist:alpha", source_b: "urn:glossarist:beta")
+    ).run
+
+    candidate = JSON.parse(File.read(report_path))["candidates"].first
+    # The entry for concept A points at B (B's source + B's id), and back.
+    expect(candidate["related_entry_a"]).to eq(
+      "type" => "exact_match",
+      "content" => { "eng" => "Safety" },
+      "ref" => { "source" => "urn:glossarist:beta", "id" => "2" },
+    )
+    expect(candidate["related_entry_b"]).to eq(
+      "type" => "exact_match",
+      "content" => { "eng" => "safety (of a device)" },
+      "ref" => { "source" => "urn:glossarist:alpha", "id" => "1" },
+    )
+  end
+
+  it "leaves the related entries out when no register sources are given" do
+    report_path = File.join(@dir_a, "alignment.json")
+    write_dataset(@dir_a, [safety])
+    write_dataset(@dir_b, [build_concept(uuid: "b1", id: "2", terms: "Safety",
+                                         definition: "state of being free from harm")])
+
+    described_class.new(@dir_a, @dir_b,
+                        options(format: "json", report: report_path)).run
+
+    candidate = JSON.parse(File.read(report_path))["candidates"].first
+    expect(candidate["related_entry_a"]).to be_nil
+    expect(candidate["related_entry_b"]).to be_nil
   end
 end

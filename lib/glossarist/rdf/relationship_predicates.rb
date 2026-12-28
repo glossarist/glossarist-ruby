@@ -22,6 +22,7 @@ module Glossarist
           narrower_instantial: [Namespaces::IsoThesNamespace,
                                 :narrowerInstantial],
           equivalent: [Namespaces::SkosNamespace, :exactMatch],
+          exact_match: [Namespaces::SkosNamespace, :exactMatch],
           close_match: [Namespaces::SkosNamespace, :closeMatch],
           broad_match: [Namespaces::SkosNamespace, :broadMatch],
           narrow_match: [Namespaces::SkosNamespace, :narrowMatch],

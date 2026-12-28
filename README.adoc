@@ -1003,8 +1003,13 @@ end
 through a folded qualifier (`"safety (of a device)"` ↔ `"safety"`) scores 0.9
 instead of 1.0. A reviewer turns accepted candidates into `related` entries of
 type `exact_match` / `close_match` whose `ref` names the other register
-(`source` + `concept_id`, or a `urn`). The `align-candidates` command prints
-the same report as text, JSON or YAML (see <<align-candidates>>).
+(`source` + `id`, or a `urn:` id) — the `align-candidates --source-a/--source-b`
+options print those entries ready to paste. Two guards keep the graph honest:
+the mapping relation rule (`GLS-114`) flags a mapping edge with no external
+target or one that points back at the concept itself, and the GLOSS/SKOS output
+emits `exact_match` as `skos:exactMatch` (like `equivalent`) and `close_match`
+as `skos:closeMatch`. The `align-candidates` command prints the same report as
+text, JSON or YAML (see <<align-candidates>>).
 
 === NonVerbRep
 
@@ -1688,10 +1693,15 @@ whitespace folded; parenthetical qualifiers folded at score 0.9).
 ----
 glossarist align-candidates DATASET_A DATASET_B [--lang eng] [--format json]
                        [--min-score 0.9] [--exclude-ambiguous] [--report FILE]
+                       [--source-a URN --source-b URN]
 ----
 
 `--exclude-ambiguous` drops labels that map to more than one concept on either
-side (homonyms); the report flags them per candidate. Ruby API:
+side (homonyms); the report flags them per candidate. With `--source-a` and
+`--source-b` (each dataset's register URN prefix) every candidate also carries
+`related_entry_a` and `related_entry_b` — the paste-ready `related:` entry for
+each side, pointing at the other register's concept (`content` with the matched
+designation, `ref` with the other source and id). Ruby API:
 
 [,ruby]
 ----

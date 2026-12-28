@@ -371,6 +371,7 @@ RSpec.describe Glossarist::Transforms::ConceptToGlossTransform do
       expect(described_class::REL_PROPERTY_MAP["broad_match"]).to eq("#{skos}broadMatch")
       expect(described_class::REL_PROPERTY_MAP["narrow_match"]).to eq("#{skos}narrowMatch")
       expect(described_class::REL_PROPERTY_MAP["related_match"]).to eq("#{skos}relatedMatch")
+      expect(described_class::REL_PROPERTY_MAP["exact_match"]).to eq("#{skos}exactMatch")
     end
 
     it "maps glossarist-specific relationship types" do
