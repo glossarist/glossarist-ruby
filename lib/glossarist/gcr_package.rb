@@ -214,7 +214,10 @@ module Glossarist
       end
 
       (formats - KNOWN_COMPILED_FORMATS).each do |fmt|
-        warn "Warning: Unknown compiled format '#{fmt}', skipping"
+        Diagnostics.warn(
+          code: "GLOSSARIST_UNKNOWN_COMPILED_FORMAT",
+          message: "Warning: Unknown compiled format '#{fmt}', skipping",
+        )
       end
     end
 

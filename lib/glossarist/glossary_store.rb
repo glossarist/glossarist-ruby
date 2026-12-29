@@ -391,7 +391,11 @@ module Glossarist
         # A file whose stream parses to nothing is skipped, not fatal:
         # lutaml-model raises for fully-invalid streams so the collection
         # can keep loading the rest of the dataset.
-        warn "Skipping unparseable concept file #{f}: #{e.message[0, 80]}"
+        Diagnostics.warn(
+          code: "GLOSSARIST_FILE_UNPARSEABLE",
+          message: "Skipping unparseable concept file #{f}: #{e.message[0, 80]}",
+          metadata: { "glossarist.file" => f.to_s },
+        )
         next
       rescue Encoding::InvalidByteSequenceError => e
         raise Errors::LoadError.new(path: f, reason: e.message)
@@ -419,9 +423,13 @@ module Glossarist
       end
       return if duplicates.empty?
 
-      warn "glossarist: ignored #{duplicates.length} grouped file(s) " \
-           "duplicating concept/ + localized_concept/ entries: " \
-           "#{duplicates.join(', ')}"
+      Diagnostics.warn(
+        code: "GLOSSARIST_DUPLICATE_GROUPED_FILE",
+        message: "glossarist: ignored #{duplicates.length} grouped file(s) " \
+                 "duplicating concept/ + localized_concept/ entries: " \
+                 "#{duplicates.join(', ')}",
+        metadata: { "glossarist.file" => duplicates.join(", ") },
+      )
     end
 
     def load_legacy_localizations(managed_concept, lc_index, version = "3")

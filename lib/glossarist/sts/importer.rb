@@ -20,7 +20,7 @@ module Glossarist
       end
 
       def import_new(xml_files, output:, shortname: nil, version: nil, **opts)
-        raw_concepts, warnings = extract_all_concepts(xml_files)
+        raw_concepts, warnings, diagnostics = extract_all_concepts(xml_files)
         concepts, conflicts, skipped = dedup_concepts(raw_concepts)
 
         if output.end_with?(".gcr")
@@ -39,31 +39,37 @@ module Glossarist
           save_dataset(concepts, output)
         end
 
-        ImportResult.new(
+        result = ImportResult.new(
           concepts: concepts,
           conflicts: conflicts,
           source_files: xml_files,
           skipped_count: skipped,
           warnings: warnings,
+          diagnostics: diagnostics,
         )
+        log_import(result, xml_files.length)
+        result
       end
 
       def import_into_existing(xml_files, dataset_path)
         existing = load_existing(dataset_path)
-        new_concepts, warnings = extract_all_concepts(xml_files)
+        new_concepts, warnings, diagnostics = extract_all_concepts(xml_files)
         index = build_concept_index(existing)
 
         result_state = apply_with_dedup(new_concepts, existing, index)
 
         save_to_path(existing, dataset_path)
 
-        ImportResult.new(
+        result = ImportResult.new(
           concepts: existing,
           conflicts: result_state.conflicts,
           source_files: xml_files,
           skipped_count: result_state.skipped,
           warnings: warnings,
+          diagnostics: diagnostics,
         )
+        log_import(result, xml_files.length)
+        result
       end
 
       DedupState = Struct.new(:conflicts, :skipped, keyword_init: true)
@@ -105,13 +111,29 @@ module Glossarist
 
       def extract_all_concepts(xml_files)
         warnings = []
+        diagnostics = []
         concepts = xml_files.flat_map do |path|
           extractor = TermExtractor.new(path)
           warnings.concat(extractor.warnings)
+          diagnostics.concat(extractor.diagnostics)
           terms = extractor.extract
           terms.map { |t| @mapper.map(t) }
         end
-        [concepts, warnings]
+        [concepts, warnings, diagnostics]
+      end
+
+      def log_import(result, file_count)
+        Diagnostics.log(
+          "glossarist.import",
+          level: "info",
+          message: "Imported concepts",
+          attributes: {
+            "concepts" => result.concepts.length,
+            "conflicts" => result.conflicts.length,
+            "skipped" => result.skipped_count,
+            "files" => file_count,
+          },
+        )
       end
 
       def dedup_concepts(concepts) # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity

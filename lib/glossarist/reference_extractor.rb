@@ -280,13 +280,12 @@ module Glossarist
     end
 
     def warn_deprecated_xref(target, caption)
-      return unless Warning.respond_to?(:warn)
-
       suffix = ", #{caption}" if caption && !caption.empty?
-      Warning.warn(
-        "[glossarist] <<#{target}#{suffix}>> is deprecated. " \
-        "Use {{fig/table/formula:#{target}#{suffix}}} for non-concept entities, " \
-        "or {{cite:#{target}#{suffix}}} for concept citations.\n",
+      Diagnostics.warn(
+        code: "GLOSSARIST_DEPRECATED_XREF",
+        message: "[glossarist] <<#{target}#{suffix}>> is deprecated. " \
+                 "Use {{fig/table/formula:#{target}#{suffix}}} for non-concept entities, " \
+                 "or {{cite:#{target}#{suffix}}} for concept citations.",
       )
     end
 
