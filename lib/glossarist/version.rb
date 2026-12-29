@@ -4,5 +4,5 @@
 #
 
 module Glossarist
-  VERSION = "2.14.30"
+  VERSION = "2.14.31"
 end
