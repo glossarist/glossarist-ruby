@@ -3,13 +3,14 @@
 module Glossarist
   module Sts
     class TermExtractor
-      attr_reader :warnings
+      attr_reader :warnings, :diagnostics
 
       def initialize(xml_path)
         @xml_path = xml_path
         raw = File.read(xml_path)
         @standard = ::Sts::IsoSts::Standard.from_xml(raw)
         @warnings = []
+        @diagnostics = []
         @source_ref = extract_source_ref
         @std_prefix = extract_std_prefix(@source_ref)
       end
@@ -245,8 +246,14 @@ module Glossarist
 
         meta = front.iso_meta
         if meta.nil?
-          @warnings << "#{File.basename(@xml_path)}: front carries no " \
-                       "iso-meta; source_ref unavailable for its terms"
+          message = "#{File.basename(@xml_path)}: front carries no " \
+                    "iso-meta; source_ref unavailable for its terms"
+          @warnings << message
+          @diagnostics << Diagnostics.diagnostic(
+            code: "GLOSSARIST_STS_NO_ISO_META",
+            message: message,
+            metadata: { "glossarist.file" => @xml_path.to_s },
+          )
           return nil
         end
 

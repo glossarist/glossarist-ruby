@@ -10,8 +10,11 @@ module Glossarist
     attr_accessor :managed_concepts
 
     def initialize(file_key: nil)
-      warn "[glossarist] ManagedConceptCollection is deprecated; use a " \
-           "plain Array and GlossaryStore (removal slated for 3.0)"
+      Diagnostics.warn(
+        code: "GLOSSARIST_DEPRECATED_CLASS",
+        message: "[glossarist] ManagedConceptCollection is deprecated; use a " \
+                 "plain Array and GlossaryStore (removal slated for 3.0)",
+      )
       @managed_concepts = []
       @managed_concepts_ids = {}
       @file_key = file_key

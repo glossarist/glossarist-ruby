@@ -47,6 +47,7 @@ module Glossarist
   autoload :ConceptSource,            "glossarist/concept_source"
   autoload :ConceptStore,             "glossarist/concept_store"
   autoload :ConceptValidator,         "glossarist/concept_validator"
+  autoload :Diagnostics,              "glossarist/diagnostics"
   autoload :ConceptComparator,        "glossarist/concept_comparator"
   autoload :ContextConfiguration,     "glossarist/context_configuration"
   autoload :ComparisonResult,         "glossarist/comparison_result"
@@ -114,16 +115,32 @@ module Glossarist
   def self.const_missing(name)
     case name
     when :NonVerbalEntity
-      warn "[glossarist] Glossarist::NonVerbalEntity is deprecated; " \
-           "use Glossarist::NonConceptEntity instead."
+      Diagnostics.warn(
+        code: "GLOSSARIST_DEPRECATED_CONSTANT",
+        message: "[glossarist] Glossarist::NonVerbalEntity is deprecated; " \
+                 "use Glossarist::NonConceptEntity instead.",
+      )
       NonConceptEntity
     when :SharedNonVerbalEntity
-      warn "[glossarist] Glossarist::SharedNonVerbalEntity is deprecated; " \
-           "use Glossarist::SharedNonConceptEntity instead."
+      Diagnostics.warn(
+        code: "GLOSSARIST_DEPRECATED_CONSTANT",
+        message: "[glossarist] Glossarist::SharedNonVerbalEntity is deprecated; " \
+                 "use Glossarist::SharedNonConceptEntity instead.",
+      )
       SharedNonConceptEntity
     else
       super
     end
+  end
+
+  # Precono provider API: the frozen glossarist profile fragment and its
+  # declared channels. A host aggregates them into a Precono::Registry.
+  def self.precono_profile
+    Diagnostics.profile
+  end
+
+  def self.precono_channels
+    Diagnostics.channels
   end
 
   # Parse all {{kind:target}} mentions in text. Returns an array of

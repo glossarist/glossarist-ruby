@@ -1,0 +1,67 @@
+{
+  "profile": "glossarist",
+  "profile_version": "0.1.0",
+  "schema_version": "0.1.0",
+  "source": "glossarist",
+  "description": "Glossarist — terminology concept models conforming ISO 10241-1: datasets, glossary stores, STS import and validation.",
+  "code_prefixes": ["GLOSSARIST_"],
+  "codes": {
+    "GLOSSARIST_FILE_UNPARSEABLE": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A concept file could not be parsed and was skipped while loading the dataset.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DUPLICATE_GROUPED_FILE": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A grouped concepts file duplicates split concept/ + localized_concept/ entries and was ignored.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_XREF": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "The legacy <<target>> cross-reference syntax was used instead of a {{...}} mention.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_CONSTANT": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A deprecated Glossarist constant name was referenced.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_DEPRECATED_CLASS": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A deprecated Glossarist class was instantiated.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_UNKNOWN_COMPILED_FORMAT": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "A requested compiled format is unknown and was skipped when packaging a .gcr archive.",
+      "doc_url": "https://www.precono.org/docs/"
+    },
+    "GLOSSARIST_STS_NO_ISO_META": {
+      "source": "glossarist",
+      "default_severity": "warning",
+      "summary": "An STS document's front carries no iso-meta; source_ref is unavailable for its terms.",
+      "doc_url": "https://www.precono.org/docs/"
+    }
+  },
+  "extensions": {
+    "glossarist.file": {
+      "type": "string",
+      "description": "File path involved in the diagnostic.",
+      "applies_to": ["Diagnostic"]
+    }
+  },
+  "channels": [
+    {
+      "name": "glossarist.import",
+      "level": "info",
+      "source": "glossarist",
+      "description": "STS import telemetry: imported concepts, conflicts and skipped duplicates."
+    }
+  ]
+}
