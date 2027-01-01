@@ -2,6 +2,7 @@
 
 require "tmpdir"
 require "unitsdb"
+require "unitsml"
 
 module Glossarist
   module Units
@@ -188,8 +189,20 @@ module Glossarist
           end,
           dimension: dimension_of(raw),
           root: raw.root,
+          unitsml_expression: unitsml_expression_for(raw),
           references: authoritative_sources(raw),
         )
+      end
+
+      # unitsdb carries no UnitsML expression, so derive unitsml(<short>)
+      # (the unitsdb short name is a valid Unitsml expression for every
+      # current unit) and leave it absent when the grammar rejects it.
+      def unitsml_expression_for(raw)
+        expression = "unitsml(#{raw.short})"
+        Unitsml.parse(expression)
+        expression
+      rescue StandardError
+        nil
       end
 
       def build_quantity_kind(raw)

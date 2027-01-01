@@ -141,6 +141,24 @@ RSpec.describe "Dataset-level non-verbal entity RDF emission (K1)" do
       latex = graph.query([nil, RDF::URI("#{gloss_uri}latexForm"), nil])
       expect(latex).to be_empty
     end
+
+    it "emits skos:notation with the formula notation" do
+      turtle = transform.transform_document([], formulas: [formula])
+      graph = parse_graph(turtle)
+      notation = graph.query([nil, RDF::URI("http://www.w3.org/2004/02/skos/core#notation"), nil])
+      expect(notation.first.object.to_s).to eq("latex")
+    end
+
+    it "emits skos:notation and the Plurimath-derived gloss:latexForm for a UnitsML formula" do
+      formula.expression = { "eng" => "unitsml(kg*m*s^-2)" }
+      formula.notation = "unitsml"
+      turtle = transform.transform_document([], formulas: [formula])
+      graph = parse_graph(turtle)
+      notation = graph.query([nil, RDF::URI("http://www.w3.org/2004/02/skos/core#notation"), nil])
+      expect(notation.first.object.to_s).to eq("unitsml")
+      latex = graph.query([nil, RDF::URI("#{gloss_uri}latexForm"), nil])
+      expect(latex.first.object.to_s).to include("kg")
+    end
   end
 
   describe "GlossFigureImage (K2 foaf:Image) emission" do

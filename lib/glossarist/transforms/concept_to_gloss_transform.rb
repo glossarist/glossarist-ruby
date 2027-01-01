@@ -516,7 +516,8 @@ desig_index)
           id: formula.id,
           identifier: formula.identifier,
           expression: expression_str,
-          latex_form: formula.notation == "latex" ? expression_str : nil,
+          notation: formula.notation,
+          latex_form: formula.latex_form,
           description: localized_pick(formula.description),
         )
       end

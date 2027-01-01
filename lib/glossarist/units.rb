@@ -17,5 +17,6 @@ module Glossarist
     autoload :QuantityKind, "glossarist/units/quantity_kind"
     autoload :UnitPrefix,   "glossarist/units/unit_prefix"
     autoload :Ingestor,     "glossarist/units/ingestor"
+    autoload :UnitsmlExpression, "glossarist/units/unitsml_expression"
   end
 end

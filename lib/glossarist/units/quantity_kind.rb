@@ -17,12 +17,15 @@ module Glossarist
     # name per language). Localized names use the glossarist
     # LocalizedString hash convention ({ "eng" => "length" }).
     class QuantityKind < Lutaml::Model::Serializable
+      include UnitsmlExpression
+
       attribute :id, :string
       attribute :short, :string
       attribute :name, :hash
       attribute :alt_names, :hash
       attribute :symbol, :string
       attribute :notations, :string, collection: true
+      attribute :unitsml_expression, :string
       attribute :exact_matches, :string, collection: true
       attribute :quantity_type, :string
       attribute :dimension, :string
@@ -37,6 +40,7 @@ module Glossarist
         map %i[alt_names altNames], to: :alt_names
         map :symbol, to: :symbol
         map :notations, to: :notations
+        map %i[unitsml_expression unitsmlExpression], to: :unitsml_expression
         map %i[exact_matches exactMatches], to: :exact_matches
         map %i[quantity_type quantityType], to: :quantity_type
         map :dimension, to: :dimension

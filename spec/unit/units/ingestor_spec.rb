@@ -28,6 +28,7 @@ RSpec.describe Glossarist::Units::Ingestor do
       expect(ampere.symbol).to eq("A")
       expect(ampere.systems).to eq(["si-base"])
       expect(ampere.root).to be(true)
+      expect(ampere.unitsml_expression).to eq("unitsml(ampere)")
     end
 
     it "resolves external scheme codes into notations and exact matches" do
