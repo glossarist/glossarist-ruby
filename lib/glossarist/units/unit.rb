@@ -23,13 +23,19 @@ module Glossarist
     # ({ "eng" => "ampere" }). +prefixes+ carries the
     # UnitsML codes of prefixes applicable to this unit; unitsdb ingest
     # leaves it empty (unitsdb states applicability only implicitly).
+    # +unitsml_expression+ is the UnitsML unitsml(...) expression for the
+    # unit (unitsdb ingest derives unitsml(<short>) when it parses);
+    # #to_unitsml / #to_mathml / #to_latex render it through the unitsml gem.
     class Unit < Lutaml::Model::Serializable
+      include UnitsmlExpression
+
       attribute :id, :string
       attribute :short, :string
       attribute :name, :hash
       attribute :alt_names, :hash
       attribute :symbol, :string
       attribute :notations, :string, collection: true
+      attribute :unitsml_expression, :string
       attribute :exact_matches, :string, collection: true
       attribute :systems, :string, collection: true
       attribute :quantity_kinds, Glossarist::ConceptRef, collection: true
@@ -45,6 +51,7 @@ module Glossarist
         map %i[alt_names altNames], to: :alt_names
         map :symbol, to: :symbol
         map :notations, to: :notations
+        map %i[unitsml_expression unitsmlExpression], to: :unitsml_expression
         map %i[exact_matches exactMatches], to: :exact_matches
         map :systems, to: :systems
         map %i[quantity_kinds quantityKinds], to: :quantity_kinds

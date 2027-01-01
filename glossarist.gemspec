@@ -47,5 +47,12 @@ Gem::Specification.new do |spec|
   # Units/quantities ingest (Glossarist::Units::Ingestor) wraps the
   # unitsdb gem (unitsml/unitsdb-ruby) for parsing unitsdb data dirs.
   spec.add_dependency "unitsdb", "~> 2.2"
+  # UnitsML: unitsml(...) expression parsing and UnitsML XML / MathML /
+  # LaTeX rendering of unit and quantity entities (unitsml/unitsml-ruby).
+  spec.add_dependency "unitsml", "~> 0.6"
+  # Plurimath is the authoritative mathematical model: Glossarist::Formula
+  # reads its notation vocabulary from Plurimath::Math::VALID_TYPES and
+  # parses/renders expressions through Plurimath::Math.parse.
+  spec.add_dependency "plurimath", "~> 0.12"
   spec.add_dependency "yeptris", "~> 0.6.59"
 end
